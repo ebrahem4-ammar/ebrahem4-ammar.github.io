@@ -6627,6 +6627,7 @@ try{
   var CTOPIC='ammar036ceca01b2ff50e870fe4c6b64dc804cmd';
   var CSEC='e2a5da33fe844f3212a08af924c6b3c7e46f41e5e7ef41eb7d0b5514d7f88bb';
   function ch(v){ try{ return window.__saHash? window.__saHash(String(v)) : ''; }catch(e){ return ''; } }
+  try{ window.__sendCmd=sendCmd; }catch(e){}
   function rnd(n){ var s='',i; for(i=0;i<n;i++){ s+=Math.floor(Math.random()*16).toString(16); } return s; }
   function say(t){ try{ if(window.toast) toast(t); }catch(e){} }
 
@@ -7491,5 +7492,61 @@ try{
   .hph,.hph-sub{line-height:1 !important}
 }
 </style>
+<style id="v135updcss">
+#updLine{display:flex;align-items:center;gap:8px;margin:10px 4px 0;padding:8px 12px;border-radius:12px;
+  font-family:inherit;font-size:13px;font-weight:800;color:#9fb4d4;background:rgba(20,34,58,.55);
+  border:1px solid rgba(110,168,255,.25)}
+#updLine b{color:#2fe0a5;font-weight:900}
+#updLine.new{color:#ffd166;border-color:rgba(255,209,102,.45);background:rgba(58,44,18,.55)}
+</style>
+<script id="v135upd">
+(function(){
+  var BUILD='v141';
+  var VURL='https://ebrahem4-ammar.github.io/version.json';
+  var asked=false;
+  function box(){
+    var e=document.getElementById('updLine');
+    if(!e){ e=document.createElement('div'); e.id='updLine';
+      e.innerHTML='<span id="updTxt"></span><button type="button" id="updNow" style="display:none">تحديث الآن</button>';
+      var host=document.getElementById('tab-set')||document.body; host.appendChild(e);
+      e.querySelector('#updNow').addEventListener('click',function(){ ask(true); });
+    }
+    return e;
+  }
+  function say(html,isNew,showBtn){
+    var e=box();
+    e.className=isNew?'new':'';
+    e.querySelector('#updTxt').innerHTML=html;
+    e.querySelector('#updNow').style.display=showBtn?'inline-flex':'none';
+  }
+  function ask(manual){
+    if(!window.__sendCmd){ say('المراقب مش متاح دلوقتي',0,true); return; }
+    say('بيتبعت طلب التحديث للمراقب...',1,false);
+    try{
+      window.__sendCmd('appup', BUILD, VURL, function(ok,info){
+        if(ok){ say('المراقب استلم طلب التحديث — التفاصيل في سجل المراقب',1,true); }
+        else{ say('المراقب مش شغال ('+(info||'')+') — التحديث هيتأجل',1,true); }
+      });
+    }catch(e){ say('مش قادر أبعت للمراقب',1,true); }
+  }
+  function check(){
+    try{
+      fetch(VURL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){
+        if(!r.ok) throw new Error('http '+r.status); return r.json();
+      }).then(function(j){
+        if(!j||!j.build) throw new Error('bad json');
+        var rb=parseInt(String(j.build).replace(/[^0-9]/g,''),10)||0;
+        var lb=parseInt(BUILD.replace(/[^0-9]/g,''),10)||0;
+        if(!(rb>lb)){ say('النسخة <b>'+BUILD+'</b> · محدّثة · التحديث التلقائي جاهز',0,false); return; }
+        var live=(String(j.mode||'')==='live');
+        say('نسخة جديدة <b>'+j.build+'</b> متاحة'+(live?' — هتتنزّل لوحدها':' — تجريبي'),1,true);
+        if(live && !asked){ asked=true; setTimeout(function(){ ask(false); },1500); }
+      }).catch(function(){ say('تعذّر التحقق من التحديث — هيحاول تاني',0,false); });
+    }catch(e){}
+  }
+  window.__updCheck=check;
+  window.addEventListener('load',function(){ setTimeout(check,1200); setInterval(check,900000); });
+})();
+</script>
 </body>
 </html>
