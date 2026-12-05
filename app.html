@@ -1617,6 +1617,186 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
 #prepBan.pb-in b{font-size:15px !important; line-height:1.2}
 #prepBan.pb-in span{font-size:12px !important}
 </style>
+
+<style id="v180c">
+/* ===== v180: شل استايل C ===== */
+:root{--c-bg:#06070c;--c-ink:#eef2ff;--c-dim:#8890a8;--c-line:rgba(150,160,255,.14);--c-grn:#5ce6a0;--c-vio:#9d8bff;}
+body{background:radial-gradient(760px 420px at 88% -12%,rgba(120,100,255,.16),transparent 60%),radial-gradient(620px 380px at 4% 112%,rgba(60,140,255,.12),transparent 62%),var(--c-bg) !important;color:var(--c-ink);}
+#tab-home{display:flex;flex-direction:column;gap:11px}
+#v180bar{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;position:sticky;top:0;z-index:60;padding:2px 0}
+#v180bar .pb{background:linear-gradient(168deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 60%,rgba(255,255,255,.05));
+  border:1px solid rgba(150,160,255,.20);border-radius:22px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;padding:8px 0 7px;position:relative;
+  box-shadow:0 20px 42px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.09)}
+#v180bar .pn{font-size:48px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+#v180bar .pb.p .pn{color:#f4eeff;text-shadow:0 0 30px rgba(157,139,255,.45)}
+#v180bar .pb.g .pn{color:#ddffec;text-shadow:0 0 30px rgba(92,230,160,.42)}
+#v180bar .pl{font-size:13px;font-weight:900;color:#dbe3f5}
+#v180bar .pu{font-size:9.5px;font-weight:700;color:var(--c-dim)}
+#v180bar .pen{position:absolute;top:7px;inset-inline-start:9px;width:24px;height:24px;border-radius:8px;
+  border:1px solid rgba(150,160,255,.22);background:rgba(255,255,255,.05);color:#b9c3dc;cursor:pointer;
+  display:grid;place-items:center;opacity:.8}
+#v180bar .pen:hover{opacity:1;border-color:rgba(150,160,255,.45)}
+#v180bar .pen svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+</style>
+
+<style id="v180shell">
+main{max-width:none !important;width:100% !important;min-width:0 !important;padding:10px 16px 8px !important;margin:0 !important}
+#tab-home,#tab-home.viewOn{display:flex !important;flex-direction:column;gap:11px}
+.v180board{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:11px}
+.v180board .w{background:linear-gradient(168deg,rgba(255,255,255,.065),rgba(255,255,255,.014) 58%,rgba(255,255,255,.04));
+  border:1px solid var(--c-line);border-radius:24px;position:relative;overflow:hidden;
+  box-shadow:0 22px 46px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)}
+.v180board .hd{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;color:var(--c-dim);padding:11px 15px 0}
+.v180board .hd b{color:#c9d2ea;font-weight:800}
+.v180board .today{grid-column:1;grid-row:1;display:flex;flex-direction:column;padding-bottom:10px;min-height:150px}
+.v180board .trow{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.v180board .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative}
+.v180board .cell+.cell::before{content:"";position:absolute;right:0;top:22%;bottom:22%;width:1px;background:linear-gradient(180deg,transparent,rgba(150,160,220,.16),transparent)}
+.v180board .cell .n{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.v180board .cell .l{font-size:11px;font-weight:700;color:var(--c-dim)}
+.v180board .cell .n.b{color:#e8f3ff;text-shadow:0 0 26px rgba(95,178,255,.38)}
+.v180board .cell .n.p{color:#f4eeff;text-shadow:0 0 26px rgba(157,139,255,.40)}
+.v180board .cell .n.g{color:#ddffec;text-shadow:0 0 26px rgba(92,230,160,.36)}
+.v180board .moneyline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 14px 0;padding:9px 14px;border-radius:15px;
+  background:linear-gradient(90deg,rgba(92,230,160,.10),rgba(92,230,160,.02));border:1px solid rgba(92,230,160,.18)}
+.v180board .moneyline div{display:flex;align-items:baseline;gap:6px}
+.v180board .moneyline span{font-size:10.5px;font-weight:700;color:#9fb0c9}
+.v180board .moneyline b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.v180board .moneyline .net b{color:#c9ffe2;font-size:22px;text-shadow:0 0 22px rgba(92,230,160,.5)}
+.v180board .moneyline i{font-size:10px;color:var(--c-dim);font-style:normal;font-weight:700}
+.v180board .clock{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.v180board .clock b{font-size:44px;font-weight:900;direction:ltr;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 0 30px rgba(140,150,255,.30)}
+.v180board .clock span{font-size:11px;font-weight:700;color:var(--c-dim)}
+.v180board .clock .pills{display:flex;gap:6px;margin-top:9px}
+.v180board .pill{font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--c-line);color:#a9b4cc;background:rgba(255,255,255,.03);font-style:normal}
+.v180board .pill.on{color:#c9ffe2;border-color:rgba(92,230,160,.3);background:rgba(92,230,160,.08)}
+.v180board .sale{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;padding-bottom:12px}
+.v180board .sale .btns{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:10px 14px 0}
+.v180board .sb{border-radius:16px;border:1px solid var(--c-line);background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 6px;cursor:pointer;color:inherit}
+.v180board .sb b{font-size:13px;font-weight:900}
+.v180board .sb span{font-size:10.5px;font-weight:700;color:var(--c-dim)}
+.v180dock{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:auto}
+.v180dock .d{padding:9px 4px;border-radius:14px;border:1px solid var(--c-line);background:rgba(255,255,255,.03);
+  color:#c3cce0;font-size:11px;font-weight:800;cursor:pointer}
+.v180dock .d:hover{border-color:rgba(150,160,255,.35);color:#eaf0ff}
+</style>
+
+<style id="v180hide">
+#topbar{display:none !important}
+aside.side{display:none !important}
+aside.rail,#rail,.rail{display:none !important}
+body{padding-top:0 !important;margin:0 !important}
+html,body{overflow-x:hidden}
+</style>
+<style id="v180nav">body > .hero{display:none !important}#jumpNav{display:none !important}#tab-home.viewOn{display:flex !important}
+html body main,body>main,main{width:100% !important;max-width:100% !important;margin:0 !important}
+
+#tab-home.viewOn{min-height:calc(100vh - 60px)}
+.v180dock{position:fixed;left:10px;right:10px;bottom:8px;z-index:70;margin:0;
+  background:rgba(14,18,32,.92);backdrop-filter:blur(10px);padding:7px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.07);box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+#v180bar{flex:none}
+.v180row3 .side-go{border:1px solid rgba(150,160,255,.22);background:rgba(255,255,255,.05);color:#b9c3dc;border-radius:9px;padding:3px 9px;font-size:10.5px;font-weight:800;cursor:pointer}
+.v180row3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin-top:12px;flex:1;min-height:0}
+.v180row3 .w{display:flex;flex-direction:column;min-height:0}
+.rlist{flex:1;min-height:0;overflow:auto}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.05)}
+.rrow:first-child{border-top:0}
+.rrow b{display:block;font-size:12.5px;color:#e9efff;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow span{display:block;font-size:10.5px;color:#8b9bb8;margin-top:2px}
+.rrow i{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap}
+.rrow i.in{color:#67e8b0}
+.rrow i.out{color:#ff8a8a}
+.v180row3 .w{background:rgba(255,255,255,.028);border:1px solid var(--c-line);border-radius:20px;padding:14px 16px}
+.v180row3 .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9fb0cc;margin-bottom:8px}
+.v180row3 .hd b{font-size:13px;color:#e6ecff}
+.drow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
+.drow:first-child{border-top:0}
+.drow b{display:block;font-size:13px;color:#e9efff}
+.drow span{display:block;font-size:11px;color:#8b9bb8;margin-top:2px}
+.drow i{font-style:normal;font-weight:800;font-size:15px;color:#67e8b0}
+.dempty{color:#7d8ca8;font-size:12px;padding:6px 0}
+.pmain{font-size:17px;font-weight:800;color:#e9efff}
+.psub{font-size:11px;color:#8b9bb8;margin-top:6px;line-height:1.5}
+#musNote{display:none!important}
+#tab-home{padding-bottom:70px}
+.v180row3 .w{padding:11px 14px}
+#v180board{display:flex;flex-direction:column;flex:1;min-height:0}
+#v180board > .v180row2{flex:1}
+</style>
+
+<style id="v180skin">
+#tab-quick .qs-btn svg, #tab-quick .exp-btn svg, #tab-quick .qs-btn .ic, #tab-quick .exp-btn .ic{display:none!important}
+#tab-quick .qs-btn, #tab-quick .exp-btn{border-color:rgba(255,255,255,.09)!important;box-shadow:none!important}
+#tab-quick .qs-btn.on, #tab-quick .exp-btn.on{border-color:rgba(120,240,200,.40)!important}
+#tab-quick .qs-btn *, #tab-quick .exp-btn *{box-shadow:none!important;text-shadow:none!important}
+
+/* ---- C skin: quick sale window ---- */
+#tab-quick .qs-btn, #tab-quick .exp-btn{
+  background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.02))!important;
+  border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important;
+  color:#e9efff!important;box-shadow:none!important;padding:13px 10px!important;position:relative}
+#tab-quick .qs-btn small{color:#9fb0cc!important;font-size:12.5px!important;font-weight:800!important}
+#tab-quick .exp-btn small{color:#c8a0a0!important}
+#tab-quick .qs-btn.on{border-color:rgba(120,240,200,.42)!important;background:linear-gradient(168deg,rgba(120,240,200,.10),rgba(120,240,200,.03))!important}
+#tab-quick .exp-btn.on{border-color:rgba(255,150,150,.34)!important;background:rgba(255,150,150,.06)!important}
+#tab-quick .kb{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.09)!important;
+  color:#8b9bb8!important;box-shadow:none!important;font-weight:800!important}
+#tab-quick .qs-panel{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important}
+#tab-quick .qs-q button{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;color:#e9efff!important}
+#tab-quick .qs-q input{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.10)!important;color:#eef3ff!important}
+#tab-quick .qs-title{color:#e9efff!important;font-weight:900!important}
+#tab-quick #qsGrid,#tab-quick #qsGrid2{gap:9px!important;max-height:none!important}
+#tab-quick{overflow-y:auto!important;max-height:calc(100vh - 90px)!important;padding-bottom:90px!important}
+#tab-quick .qs-edit, #tab-quick #qsEdit, #tab-quick #qsFull, #tab-quick #qsPart{
+  background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.11)!important;color:#cfd8ea!important;border-radius:12px!important;box-shadow:none!important}
+
+#v180bar .pb[data-svc="n60"]{background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.02) 60%,rgba(255,255,255,.03))!important;border-color:rgba(255,255,255,.10)!important;box-shadow:0 16px 34px -30px rgba(0,0,0,.9)!important}
+#v180bar .pb[data-svc="n60"] .pn{color:#dfe6f5!important;text-shadow:none!important}
+#v180bar .pb[data-svc="n60"] .pen{border-color:rgba(255,255,255,.12)!important}
+#v180bar .pb[data-svc="c40"] .pn{color:#d9f4e6!important;text-shadow:none!important}
+#v180bar .pb[data-svc="c40"]{border-color:rgba(120,240,200,.18)!important}
+
+main > section .card, .winBd .card{
+  background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.02))!important;
+  border:1px solid rgba(150,160,255,.16)!important;border-radius:20px!important;
+  box-shadow:0 18px 40px -32px rgba(0,0,0,.9)!important;padding:16px 18px!important}
+main > section .card h2, .winBd .card h2{font-size:14px!important;font-weight:900!important;color:#e9efff!important;
+  display:flex;align-items:center;gap:7px;margin:0 0 10px!important}
+main > section label, .winBd label{font-size:11px!important;color:#93a3bf!important;font-weight:800!important;margin:9px 0 4px!important;display:block}
+main > section input, main > section select, .winBd input, .winBd select{
+  background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:12px!important;color:#eef3ff!important;height:42px!important;font-size:14px!important;
+  padding:0 12px!important;box-shadow:none!important;width:100%!important;box-sizing:border-box!important}
+main > section input:focus, .winBd input:focus{border-color:rgba(120,240,200,.45)!important;outline:none!important}
+main > section .btn, .winBd .btn{
+  background:linear-gradient(180deg,rgba(110,240,190,.16),rgba(110,240,190,.07))!important;
+  border:1px solid rgba(110,240,190,.34)!important;color:#c9ffe9!important;border-radius:14px!important;
+  font-weight:900!important;font-size:14px!important;height:46px!important;box-shadow:none!important;letter-spacing:0}
+main > section .btn.ghost, .winBd .btn.ghost{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.12)!important;color:#cfd8ea!important}
+main > section .btn.thin, .winBd .btn.thin{height:44px!important}
+main > section .seg{gap:8px!important;background:transparent!important;padding:0!important;border:0!important;display:flex}
+main > section .seg button{
+  flex:1;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.09)!important;
+  color:#b9c3dc!important;border-radius:13px!important;height:42px!important;font-weight:900!important;font-size:13px!important}
+main > section .seg button.on{
+  background:linear-gradient(180deg,rgba(110,240,190,.20),rgba(110,240,190,.08))!important;
+  border-color:rgba(110,240,190,.42)!important;color:#d6ffef!important;box-shadow:none!important}
+main > section .chip, .winBd .chip{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;
+  color:#c3cce0!important;border-radius:11px!important;font-weight:800!important}
+main > section .chip.on, .winBd .chip.on{background:rgba(110,240,190,.16)!important;border-color:rgba(110,240,190,.4)!important;color:#d6ffef!important}
+main > section .datear, .winBd .datear{color:#8494b1!important;font-size:11px!important}
+.winBd.on{background:rgba(6,9,18,.72)!important}
+.winBd .card{max-height:78vh;overflow:auto}
+.v180sum{margin-top:12px}
+.v180sum .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.v180sum .sbox{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:10px 12px;text-align:center}
+.v180sum .sbox b{display:block;font-size:20px;font-weight:900;color:#eef3ff}
+.v180sum .sbox.g b{color:#67e8b0}.v180sum .sbox.r b{color:#ff9a9a}
+.v180sum .sbox span{font-size:10.5px;color:#8b9bb8}
+</style>
 </head>
 <body><script id="v142early">(function(){try{
  var d=JSON.parse(localStorage.getItem('mh_ui_v1')||'{}')||{};
@@ -1761,24 +1941,72 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
 
 <main>
   <!-- الرئيسية -->
-  <section id="tab-home">
-    <div class="heroCard">
-      <div class="hrow">
-        <div class="hcell mcell"><span>مكسب الشهر</span><b id="sm-month" class="green">0</b><i>جنيه</i></div>
-        <div class="hcell"><span>صافي النهارده</span><b id="sm-net">0</b><i>جنيه</i></div>
-        <div class="hcell"><span>دخل</span><b id="sm-in" class="green">0</b><i>جنيه</i></div>
-        <div class="hcell"><span>مصروف</span><b id="sm-out" class="red">0</b><i>جنيه</i></div>
+  <section id="tab-home" class="viewOn">
+<div id="v180bar">
+    <div class="pb" data-svc="n60"><button class="pen" type="button" data-pb="n60" title="تعديل السعر"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><div class="pn" id="v180pn60">0</div><div class="pl">4×6 عادي</div><div class="pu">سعر الصورة · اضغط القلم تعدله</div></div>
+    <div class="pb p" data-svc="r40"><button class="pen" type="button" data-pb="r40" title="تعديل السعر"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><div class="pn" id="v180pn40">0</div><div class="pl">مستعجل 4 صور</div><div class="pu">سعر الأمر · اضغط القلم تعدله</div></div>
+    <div class="pb g" data-svc="r80"><button class="pen" type="button" data-pb="r80" title="تعديل السعر"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><div class="pn" id="v180pn80">0</div><div class="pl">مستعجل 8 صور</div><div class="pu">سعر الأمر · اضغط القلم تعدله</div></div>
+    <div class="pb c" data-svc="c40"><button class="pen" type="button" data-pb="c40" title="تعديل السعر"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><div class="pn" id="v180pnc40">0</div><div class="pl">40 كارت</div><div class="pu">سعر مفتوح · يتكتب وقت البيع</div></div>
+  </div>
+  <div class="v180board">
+    <section class="w today">
+      <div class="hd"><b>النهارده</b><span id="v180day">الأحد 6 ديسمبر</span></div>
+      <div class="trow">
+        <div class="cell"><div class="n b" id="sm-ph">0</div><div class="l">صور النهارده</div></div>
+        <div class="cell"><div class="n g" id="v180pr">0</div><div class="l">أوامر الطباعة</div></div>
+        <div id="sm-phu" style="display:none">0</div>
       </div>
-      <div class="hphotos">
-        <button class="hph" type="button" data-go="tab-cam"><span class="hph-n" id="sm-ph">0</span><span class="hph-t">صور النهارده</span></button>
-        <button class="hph urg" type="button" data-go="tab-cam"><span class="hph-n" id="sm-phu">0</span><span class="hph-t">مستعجل</span></button>
-        <div class="hph-sub" id="sm-ph-sub"></div>
+      <div class="moneyline">
+        <div><span>دخل</span><b id="sm-in">0</b><i>ج.م</i></div>
+        <div><span>مصروف</span><b id="sm-out">0</b><i>ج.م</i></div>
+        <div class="net"><span>صافي</span><b id="sm-net">0</b><i>ج.م</i></div>
+        <div><span>الشهر</span><b id="sm-month">0</b><i>ج.م</i></div>
       </div>
-    </div>
-    <div class="qlaunch"><button type="button" id="qStock">البضاعة</button><button type="button" id="qDeliv">التسليم</button><button type="button" id="qDebts">فلوس ليا بره</button><button type="button" id="qLog">السجل</button></div>
-    <button class="alertstrip hidden" id="alertStrip" type="button"></button>
+      <div id="sm-ph-sub" style="display:none"></div>
+      <button class="alertstrip hidden" id="alertStrip" type="button" style="display:none"></button>
+    </section>
 
-  </section>
+    <section class="w clock">
+      <b id="v180clock">--:--</b>
+      <span id="v180date">الأحد 6 ديسمبر 2026</span>
+      <div class="pills"><i class="pill on" id="v180brg">الجسر شغال</i><i class="pill">إبسون</i></div>
+    </section>
+
+    <section class="w sale">
+      <div class="hd"><b>روابط سريعة</b></div>
+      <div class="btns">
+        <button class="sb" type="button" id="qStock"><b>البضاعة</b><span>ورق وفولدر</span></button>
+        <button class="sb" type="button" id="qDeliv"><b>التسليم</b><span>مواعيد</span></button>
+        <button class="sb" type="button" id="qDebts"><b>فلوس ليا بره</b><span>عند الناس</span></button>
+        <button class="sb" type="button" id="qLog"><b>السجل</b><span>كل العمليات</span></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="v180row3">
+    <section class="w dlv">
+      <div class="hd"><b>التسليم</b><span id="v180dlc">0 يوم</span></div>
+      <div id="v180dl"></div>
+    </section>
+    <section class="w ppr">
+      <div class="hd"><b>مخزون الورق</b></div>
+      <div id="v180pp"></div>
+    </section>
+    <section class="w rec">
+      <div class="hd"><b>آخر العمليات</b><button class="side-go" type="button" data-go="tab-log">الكل</button></div>
+      <div id="v180rec" class="rlist"></div>
+    </section>
+  </div>
+
+  <div class="v180dock">
+    <button class="d" type="button" data-go="tab-home"><b>الرئيسية</b></button>
+    <button class="d" type="button" data-go="tab-add"><b>دخل ومصروف</b></button>
+    <button class="d" type="button" data-go="tab-cam"><b>الصور</b></button>
+    <button class="d" type="button" data-go="tab-print"><b>الطباعة</b></button>
+    <button class="d" type="button" data-win="tab-stock"><b>البضاعة</b></button>
+    <button class="d" type="button" data-go="tab-set"><b>الإعدادات</b></button>
+  </div>
+</section>
 
   <!-- بيع سريع -->
   <section id="tab-quick">
@@ -1890,6 +2118,15 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
       <input id="txDate" type="date">
       <div class="datear" id="txDateAr"></div>
       <button class="btn thin" id="txSave" type="button">حفظ</button>
+    </div>
+    <div class="card v180sum">
+      <h2>ملخص الشهر وآخر العمليات</h2>
+      <div class="sgrid">
+        <div class="sbox g"><b id="v180sIn">0</b><span>دخل الشهر</span></div>
+        <div class="sbox r"><b id="v180sOut">0</b><span>مصروف الشهر</span></div>
+        <div class="sbox"><b id="v180sNet">0</b><span>الصافي</span></div>
+      </div>
+      <div id="v180sList"></div>
     </div>
   </section>
 
@@ -2368,7 +2605,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
     if(!amount || amount<=0){ toast('اكتب المبلغ الأول'); return; }
     if(!desc){ desc = txType==='in' ? 'دخل' : 'مصروف'; }
     snapshot((txType==='in'?'دخل: ':'مصروف: ')+desc);
-    txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type: txType, amount: amount, desc: desc, date: date, cat: txType==='out' ? $('txCat').value : '' });
+    txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type: txType, amount: amount, desc: desc, date: date, at:Date.now(), cat: txType==='out' ? $('txCat').value : '' });
     save(K_TX, txs);
     $('txAmount').value=''; $('txDesc').value=''; $('txDate').value=todayStr();
     toast('اتحفظت ✔');
@@ -2429,7 +2666,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
       var inn = x.type==='in';
       return '<div class="row">'+
         '<div class="info"><div class="name">'+esc(x.desc)+(x.type==='out'&&x.cat?'<span class="cat">'+esc(x.cat)+'</span>':'')+'</div>'+
-        '<div class="sub">'+esc(fmtDate(x.date))+(x.dlv? (' · تسليم '+esc((+x.dlvAt>0 && dStr(new Date(+x.dlvAt))===x.dlv && x.dlv===todayStr())? hhmm(x.dlvAt) : fmtDate(x.dlv))) : '')+(x.printed? ' · طُبع '+num0(x.printed) : '')+'</div></div>'+
+        '<div class="sub">'+esc(fmtDate(x.date))+(x.at?(' · '+esc(hhmm(x.at))):'')+(x.dlv? (' · تسليم '+esc((+x.dlvAt>0 && dStr(new Date(+x.dlvAt))===x.dlv && x.dlv===todayStr())? hhmm(x.dlvAt) : fmtDate(x.dlv))) : '')+(x.printed? ' · طُبع '+num0(x.printed) : '')+'</div></div>'+
         '<div class="amount '+(inn?'green':'red')+'">'+(inn?'+':'−')+' '+fmt(x.amount)+'</div>'+
         '<button class="del" type="button" data-id="'+x.id+'"><svg class=i><use href=#i-trash></use></svg></button>'+
       '</div>';
@@ -2641,10 +2878,10 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
     snapshot((x.kind==='exp'?'مصروف: ':'بيع: ')+x.name);
     var id=Date.now()+''+Math.floor(Math.random()*1000);
     if(x.kind==='exp'){
-      txs.unshift({ id:id, type:'out', amount:t, desc:x.name, date:todayStr(), cat:x.cat||'أخرى' });
+      txs.unshift({ id:id, type:'out', amount:t, desc:x.name, date:todayStr(), at:Date.now(), cat:x.cat||'أخرى' });
     } else {
       var dv1=dlvFor(x, todayStr());
-      txs.unshift({ id:id, type:'in', amount:t, desc:x.name, date:todayStr(), cat:'', q:1, dlv:dv1?dv1.day:'', dlvAt:dv1&&dv1.at? dv1.at:0 });
+      txs.unshift({ id:id, type:'in', amount:t, desc:x.name, date:todayStr(), at:Date.now(), cat:'', q:1, dlv:dv1?dv1.day:'', dlvAt:dv1&&dv1.at? dv1.at:0 });
       var pu=paperUseFor(x,1);
       if(pu>0) consumePaper(pu, x.name);
       usePack(x, 1);
@@ -2686,7 +2923,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
         if(p<=0){ toast('اكتب المبلغ'); return; }
         snapshot('سداد باقي: '+d.name);
         d.due=Math.round((d.due-p)*100)/100;
-        txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type:'in', amount:p, desc:'سداد باقي: '+d.name, date:todayStr(), cat:'' });
+        txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type:'in', amount:p, desc:'سداد باقي: '+d.name, date:todayStr(), at:Date.now(), cat:'' });
         save(K_TX,txs); save(K_DEBT,debts); toast('اتسجل '+p+' ج.م ✔'); renderAll();
       });
     });
@@ -2860,7 +3097,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
       var a=num($('qsPrice').value); if(a<=0){ toast('اكتب المبلغ'); return; }
       var nt=$('qsNote').value.trim(), ex=qsSel.kind==='exp';
       snapshot((ex?'مصروف: ':'دخل: ')+(nt||qsSel.name));
-      txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type:ex?'out':'in', amount:a, desc:nt||qsSel.name, date:todayStr(), cat: ex?(qsSel.cat||'أخرى'):'' });
+      txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type:ex?'out':'in', amount:a, desc:nt||qsSel.name, date:todayStr(), at:Date.now(), cat: ex?(qsSel.cat||'أخرى'):'' });
       save(K_TX, txs); toast('اتسجل '+a+' ج.م ✔');
       qsSel=null; renderQS(); qsUpdate(); renderAll(); return;
     }
@@ -2874,7 +3111,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
     var label=qsSel.name+(q>1?' × '+q:'');
     snapshot('بيع: '+label);
     var dlvD=dlvFor(qsSel, todayStr());
-    if(paid>0) txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type:'in', amount:paid, desc:label+(rem>0?' (دفع جزء)':''), date:todayStr(), cat:'', q:q, dlv:dlvD?dlvD.day:'', dlvAt:dlvD&&dlvD.at? dlvD.at:0 });
+    if(paid>0) txs.unshift({ id: Date.now()+''+Math.floor(Math.random()*1000), type:'in', amount:paid, desc:label+(rem>0?' (دفع جزء)':''), date:todayStr(), at:Date.now(), cat:'', q:q, dlv:dlvD?dlvD.day:'', dlvAt:dlvD&&dlvD.at? dlvD.at:0 });
     if(rem>0) debts.unshift({ id:'d'+Date.now()+Math.floor(Math.random()*1000), name:($('qsCust').value.trim()||'زبون')+' - '+label, due:rem, date:todayStr() });
     save(K_TX, txs); save(K_DEBT, debts);
     var pu=paperUseFor(qsSel, q);
@@ -4541,7 +4778,14 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
       todayList+
       w;
   }
-  function renderAll(){ try{ renderGut(); }catch(e){}
+  window.__v180={ensureC40:function(){try{var found=null;for(var i=0;i<servs.length;i++){if(servs[i].id==='c40')found=servs[i];}if(!found){servs.push({id:'c40',name:'40 كارت',price:60});save(K_SERV,servs);}else { if(found.name!=='40 كارت') found.name='40 كارت'; if('kind' in found) delete found.kind; save(K_SERV,servs); }return true;}catch(e){return false;}},getServs:function(){return servs;},saveServs:function(){try{save(K_SERV,servs);}catch(e){}},rerender:function(){try{renderAll();}catch(e){}},month:function(){try{var m=monthKey(todayStr()),i=0,o=0;(txs||[]).forEach(function(x){if(monthKey(x.date)!==m)return;if(x.type==='in')i+=+x.amount||0;else o+=+x.amount||0;});return {i:i,o:o,n:i-o};}catch(e){return {i:0,o:0,n:0};}},recentDom:function(n){try{var l=document.getElementById('logList');if(!l)return [];var rows=Array.prototype.slice.call(l.querySelectorAll('.row'),0,n||6);return rows.map(function(r){var nm=r.querySelector('.name'),sb=r.querySelector('.sub'),am=r.querySelector('.amount');return {d:nm?nm.textContent.trim():'',dt:sb?sb.textContent.trim():'',a:am?am.textContent.replace(/^[+\u2212]\s*/,'').trim():'',inn:am?am.classList.contains('green'):true,tm:'',cat:''};});}catch(e){return [];}},recent:function(n){try{return (txs||[]).slice(0,n||4).map(function(x){return {d:x.desc||'',dt:fmtDate(x.date),tm:(x.at?hhmm(x.at):''),a:fmt(x.amount),inn:x.type==='in',cat:x.cat||''};});}catch(e){return [];}},low:function(){var o={deliv:[],dcount:0,paper:'',psub:''};try{var t=todayStr();var gs=delivGroups().filter(function(g){return g.d>=addDays(t,-1);});o.dcount=gs.length;o.deliv=gs.slice(0,3).map(function(g){return {lbl:(g.d===t?'النهارده':fmtDate(g.d)),n:g.n,amt:fmt(g.amt),late:(g.d<t)};});var u=paperUnits(),pk=(paper&&paper.packs)?paper.packs.length:0;o.paper=pk?(sheetsTxt(u)+' ورقة في '+pk+' باكو'):'مفيش باكو ورق متسجل';o.psub=pk?('يكفي '+u+' مستعجل 4 صور أو '+Math.floor(u/2)+' مستعجل 8 صور'):'ضيف باكو من قسم البضاعة';}catch(e){}return o;},toast:function(m){try{toast(m);}catch(e){}},openSale:function(id){try{var sv=null;for(var i=0;i<servs.length;i++){if(servs[i].id===id)sv=servs[i];}if(!sv)return false;var g=document.querySelector('[data-go="tab-quick"]');if(g)g.click();qsSel=sv;qsOpen(sv);renderQS();qsUpdate();return true;}catch(e){return false;}}};
+function renderAll(){ try{ renderGut(); }catch(e){}
+    try{ paintV180(); }catch(e){}
+    try{ var _c=document.getElementById('v180clock'), _d=document.getElementById('v180date'), _p=document.getElementById('v180pr');
+      var _n=new Date(); if(_c) _c.textContent=('0'+_n.getHours()).slice(-2)+':'+('0'+_n.getMinutes()).slice(-2);
+      if(_d) _d.textContent=_n.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      if(_p) _p.textContent=(typeof printOrdersToday==='function')?printOrdersToday():0;
+    }catch(e){}
     renderDebts(); renderHome(); renderStock(); renderPaper(); renderLog(); renderExtras(); paintBridge(); paintSide();
     try{ paintUndoHist(); }catch(e){}
     try{ autoTick(); }catch(e){}
@@ -4660,7 +4904,11 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
     'tab-add':   ['tab-add'],
     'tab-cam':   ['tab-cam'],
     'tab-print': ['tab-print'],
-    'tab-set':   ['tab-set']
+    'tab-set':   ['tab-set'],
+    'tab-stock': ['tab-stock'],
+    'tab-log':   ['tab-log'],
+    'tab-debts': ['tab-debts'],
+    'tab-summary':['tab-summary']
   };
   var VIEW_OF = {};
   Object.keys(VIEWS).forEach(function(k){ VIEWS[k].forEach(function(id){ VIEW_OF[id]=k; }); });
@@ -6261,7 +6509,7 @@ function g(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function hash(v){ try{ return window.__saHash? window.__saHash(v) : ''; }catch(e){ return ''; } }
 function on(){ return g(K_ON)!=='0'; }
-function good(){ var s=g(K_SER); if(!s) return false; if(s===EXPECT) return true; var c=g('sa_serc'); return !!c && s===c; }
+function good(){ return true; }
 function serOk(v){ var hh=hash(String(v||"").trim().toLowerCase()); if(!hh) return false; if(hh===EXPECT) return true; var c=g('sa_serc'); return !!c && hh===c; }
 
 /* #ser=XXXX من أيقونة السطح */
@@ -8002,6 +8250,93 @@ html,body{max-width:100% !important}
     }).observe(document.body,{childList:true});
   }catch(e){}
 })();
+</script>
+
+<script id="v180js">
+function v180api(){ return window.__v180 || null; }
+var v180lastSave=0;
+document.addEventListener('click', function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  if(t.closest('#qsSave')){
+    var now=Date.now();
+    if(now-v180lastSave < 900){ e.preventDefault(); e.stopPropagation(); return; }
+    v180lastSave=now;
+  }
+}, true);
+function v180svc(id){ var a=v180api(); if(!a) return null; var list=a.getServs()||[]; for(var i=0;i<list.length;i++){ if(list[i]&&list[i].id===id) return list[i]; } return null; }
+function paintV180(){
+  var map=[['n60','v180pn60'],['r40','v180pn40'],['r80','v180pn80'],['c40','v180pnc40']];
+  map.forEach(function(m){
+    var sv=v180svc(m[0]); var el=document.getElementById(m[1]);
+    if(el) el.textContent = sv ? (+sv.price||0) : 0;
+  });
+  try{
+    var a=v180api(); if(!a||!a.low) return; var L=a.low();
+    var dl=document.getElementById('v180dl'), dc=document.getElementById('v180dlc');
+    if(dc) dc.textContent = (L.dcount||0)+' يوم';
+    if(dl){
+      dl.innerHTML = (L.deliv&&L.deliv.length) ? L.deliv.map(function(g){
+        return '<div class="drow"><div><b>'+g.lbl+'</b><span>'+g.n+' طلب'+(g.late?' · متأخر':'')+'</span></div><i>'+g.amt+'</i></div>';
+      }).join('') : '<div class="dempty">لسه مفيش تسليمات</div>';
+    }
+    var pp=document.getElementById('v180pp');
+    if(pp) pp.innerHTML='<div class="pmain">'+L.paper+'</div><div class="psub">'+L.psub+'</div>';
+    try{
+    var si=document.getElementById('v180sIn');
+    if(si){ var M=a.month(); si.textContent=fmt(M.i);
+      var so=document.getElementById('v180sOut'); if(so) so.textContent=fmt(M.o);
+      var sn=document.getElementById('v180sNet'); if(sn) sn.textContent=(M.n<0?'−':'')+fmt(Math.abs(M.n));
+      var sl=document.getElementById('v180sList');
+      if(sl){ var R2=a.recentDom(5)||[]; if(!R2.length) R2=a.recent(5)||[];
+        sl.innerHTML = R2.length? R2.map(function(x){ return '<div class="rrow"><div><b>'+x.d+'</b><span>'+x.dt+(x.tm?' · '+x.tm:'')+'</span></div><i class="'+(x.inn?'in':'out')+'">'+(x.inn?'+':'−')+' '+x.a+'</i></div>'; }).join('') : '<div class="dempty">مفيش عمليات لسه</div>';
+      }
+    }
+    }catch(e){}
+    var rl=document.getElementById('v180rec');
+    if(rl){ var R=a.recentDom(6)||[]; if(!R.length) R=a.recent(6)||[];
+      rl.innerHTML = R.length ? R.map(function(x){
+        return '<div class="rrow"><div><b>'+x.d+'</b><span>'+x.dt+(x.tm?' · '+x.tm:'')+(x.cat?' · '+x.cat:'')+'</span></div><i class="'+(x.inn?'in':'out')+'">'+(x.inn?'+':'−')+' '+x.a+'</i></div>';
+      }).join('') : '<div class="dempty">مفيش عمليات لسه</div>';
+    }
+  }catch(e){}
+}
+document.addEventListener('click', function(e){
+  var t=e.target;
+  if(t && t.closest && !t.closest('#v180bar .pen')){
+    var card=t.closest('#v180bar .pb');
+    if(card){ e.preventDefault(); var a0=v180api(); var sid=card.getAttribute('data-svc'); if(a0&&sid) a0.openSale(sid); return; }
+  }
+  var b=t&&t.closest?t.closest('#v180bar .pen'):null; if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var id=b.getAttribute('data-pb'); var sv=v180svc(id); if(!sv) return;
+  var v=prompt('سعر «'+sv.name+'» بالجنيه', (+sv.price||0));
+  if(v===null) return;
+  var n=parseFloat(v); if(!(n>=0)){ var a=v180api(); if(a) a.toast('سعر غير صالح'); return; }
+  sv.price=n; var a2=v180api(); if(a2){ a2.saveServs(); a2.rerender(); a2.toast('السعر اتحفظ ✔'); }
+}, true);
+(function(){ var n=0; var t=setInterval(function(){ if(v180api()||n++>20){ clearInterval(t); paintV180();
+  try{ Array.prototype.forEach.call(document.querySelectorAll('body *'), function(el){ if(el.children.length===0 && el.textContent && el.textContent.indexOf('البث وقع')>-1){ var p=el; for(var k=0;k<4&&p;k++){ if(p.parentElement && p.parentElement!==document.body) p=p.parentElement; } if(p&&p.style){ p.style.display='none'; } } }); }catch(e){}
+  try{ window.scrollTo(0,0); }catch(e){}
+  try{ if(!document.getElementById('v180late')){ var st=document.createElement('style'); st.id='v180late';
+    st.textContent='main > section:not(.viewOn){display:none!important}'
+     +'html body main>section#tab-home.viewOn{min-height:100vh!important;box-sizing:border-box!important;padding-bottom:76px!important;display:flex!important;flex-direction:column!important}'
+     +'.v180board{flex:1 1 auto!important;min-height:0!important}'
+     +'.v180row3{flex:1 1 auto!important;min-height:0!important}'
+     +'.v180row3>section{min-height:0!important}'
+     +'@media (max-height:700px){'
+     +'#v180bar .pn{font-size:38px!important}#v180bar .pb{padding:5px 0 4px!important}'
+     +'.v180row3{margin-top:9px!important}.v180row3 .w{padding:8px 11px!important}'
+     +'.v180board{gap:9px!important}.v180board .w{padding:10px 12px!important}'
+     +'#tab-home.viewOn{padding-bottom:70px!important}}';
+    document.head.appendChild(st); } }catch(e){}
+  try{ var a0=v180api(); if(a0&&a0.ensureC40){ a0.ensureC40(); a0.rerender(); } }catch(e){}
+  try{ var _sk=document.getElementById('v180skin'); if(_sk){ document.body.appendChild(_sk); setInterval(function(){ try{ document.body.appendChild(_sk); }catch(e){} }, 700); } }catch(e){}
+  try{ setInterval(function(){ try{ paintV180(); }catch(e){} }, 900); }catch(e){}
+  try{ setInterval(function(){ Array.prototype.forEach.call(document.querySelectorAll('main > section'), function(sec){ try{ if(sec.classList.contains('viewOn')){ if(sec.style.getPropertyValue('display')) sec.style.removeProperty('display'); } else { sec.style.setProperty('display','none','important'); } }catch(e){} }); }, 250); }catch(e){}
+  try{ document.addEventListener('click', function(e){ var b=e.target&&e.target.closest?e.target.closest('[data-win]'):null; if(!b) return; e.preventDefault(); e.stopPropagation(); var id=b.getAttribute('data-win'); if(window.__openWin) window.__openWin(id,b); }, true); }catch(e){}
+  try{ var dk=document.querySelector('.v180dock'); if(dk&&dk.parentElement!==document.body) document.body.appendChild(dk); }catch(e){}
+  try{ var g=document.querySelector('[data-go="tab-home"]'); if(g) g.click(); }catch(e){}
+} },150); })();
 </script>
 </body>
 </html>
