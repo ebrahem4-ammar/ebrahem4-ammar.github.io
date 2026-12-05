@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>استوديو عمار</title>
 <style>
+.bkstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.bkstat>div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 8px;text-align:center}
+.bkstat b{display:block;font-size:20px;color:#e9effa;font-weight:600;line-height:1.2}
+.bkstat span{font-size:11px;color:#8fa0b8}
 :root{
   --bg:#080b14; --bg2:#0c1120; --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.02);
   --line:rgba(255,255,255,.08); --line2:rgba(150,160,255,.16);
@@ -14,7 +18,7 @@
 html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 80% -10%,#141a33 0%,var(--bg) 55%) fixed;color:var(--txt);
   font-family:"Cairo","Segoe UI",system-ui,-apple-system,"Tahoma",sans-serif;-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden}
-#app{min-height:100vh;display:flex;flex-direction:column;padding:10px 10px 0}
+#app{height:100vh;display:flex;flex-direction:column;padding:10px 10px 0;overflow:hidden}
 /* ---------- top price bar ---------- */
 #bar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:2px 0 10px;flex:none}
 .pb{position:relative;background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.02) 60%,rgba(255,255,255,.03));
@@ -35,11 +39,12 @@ body{overflow-x:hidden}
 .pb[data-id="c40"]{border-color:rgba(120,240,200,.16)}
 /* ---------- main ---------- */
 main{flex:1;min-height:0;display:flex;flex-direction:column}
-.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view{display:none;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}
 .view.on{display:flex}
 /* home board */
+#home{padding-bottom:76px}
 #home .board{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;flex:none}
-#home .row3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:10px;flex:1;min-height:0;align-items:start}
+#home .row3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:10px;flex:1;min-height:0;align-items:stretch}
 .w{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 15px;display:flex;flex-direction:column;min-height:0}
 .w .hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:8px}
 .w .hd b{font-size:13px;color:#e6ecff;font-weight:900}
@@ -67,7 +72,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .sb:hover{border-color:rgba(150,160,255,.3)}
 .sb b{font-size:12.5px;font-weight:900;color:#e9efff}
 .sb span{font-size:10px;color:var(--dim)}
-.list{overflow:auto;min-height:0}
+.list{overflow:auto;min-height:0;flex:1 1 auto}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
 .lrow:first-child{border-top:0}
 .lrow b{display:block;font-size:12.5px;color:#e9efff;font-weight:800;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -76,13 +81,17 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .lrow i.in{color:var(--mint)}.lrow i.out{color:var(--red)}
 .pmain{font-size:28px;font-weight:900;color:#eef3ff;line-height:1.1}
 .ppr .hd span{font-size:10.5px;color:#c3cce0;border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-weight:800}
-.pmeta{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pmeta{display:flex;flex-direction:column;gap:6px;margin-top:10px;flex:1 1 auto;justify-content:space-evenly}
 .pmeta div{display:flex;justify-content:space-between;font-size:11.5px;color:#9fb0cc;border-top:1px solid rgba(255,255,255,.05);padding-top:6px}
 .pmeta b{color:#e9efff;font-weight:800}
 .psub{font-size:11px;color:var(--dim);margin-top:6px;line-height:1.6}
 .dempty{color:#7d8ca8;font-size:12px;padding:8px 0}
 /* generic section */
-.sect{overflow:auto;padding-bottom:8px}
+.sect{overflow:auto;padding-bottom:80px;min-height:0}
+#log{padding-bottom:80px;overflow:hidden}
+#log .card{flex:1;display:flex;flex-direction:column;min-height:0;margin-bottom:0}
+#logList{overflow:auto;min-height:0;flex:1}
+#stock{padding-bottom:80px;overflow:auto}
 .sect .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 17px;margin-bottom:10px}
 .sect h2{margin:0 0 10px;font-size:14px;font-weight:900;color:#e9efff}
 .sect label{display:block;font-size:11px;color:#93a3bf;font-weight:800;margin:10px 0 5px}
@@ -97,6 +106,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
   background:linear-gradient(180deg,rgba(110,240,190,.16),rgba(110,240,190,.07));color:#c9ffe9;font-weight:900;font-size:14px;
   font-family:inherit;cursor:pointer;margin-top:12px}
 .btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#cfd8ea}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.two .card{margin-bottom:0}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
 .sbox{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:10px 12px;text-align:center}
 .sbox b{display:block;font-size:20px;font-weight:900;color:#eef3ff}
@@ -126,11 +137,18 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 #sheet .total b{font-size:20px;font-weight:900;color:#d6ffef}
 #sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #sheet .acts .btn{margin-top:0}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;z-index:200;background:rgba(20,26,44,.97);
-  border:1px solid rgba(103,232,176,.3);color:#d6ffef;border-radius:12px;padding:9px 16px;font-size:12.5px;font-weight:800;
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:200;background:rgba(20,26,44,.97);
+  border:1px solid rgba(103,232,176,.45);background:rgba(12,26,22,.97);color:#d6ffef;border-radius:20px;padding:8px 18px;font-size:12.5px;font-weight:900;box-shadow:0 12px 30px -14px #000;
   display:none}
 #toast.on{display:block}
 @media (max-height:700px){
+  .sect .card{padding:11px 14px;margin-bottom:8px}
+  .sect label{margin:7px 0 3px}
+  .sect input,.sect select,.seg button{height:38px}
+  .sect h2{font-size:13px;margin-bottom:6px}
+  .btn{height:42px;margin-top:9px}
+  .sgrid{gap:8px;margin-bottom:8px}
+  .sbox{padding:7px 10px}.sbox b{font-size:17px}
   .pb .pn{font-size:36px}
   .pb{padding:9px 8px 8px}
   .cell .n{font-size:34px}
@@ -139,6 +157,19 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
   #home .board{gap:8px}
   #home .row3{gap:8px;margin-top:8px}
 }
+.view.fillcol{display:none}
+.view.fillcol.on{display:flex}
+.fillcol{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:hidden}
+.fillcol>.card{margin-bottom:0}
+.fillcol>.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.fillcol .card>*:not(.growlist){flex:0 0 auto}
+.growlist{flex:1 1 auto;min-height:0;overflow:auto;margin-top:10px;padding-bottom:46px}
+.rowline{display:flex;gap:10px;align-items:flex-end}
+.rowline>div{flex:1 1 auto;min-width:0}
+.rowline .btn{margin-top:0;width:132px;flex:0 0 auto}
+.itform{display:grid;grid-template-columns:1.5fr .7fr .7fr;gap:10px;align-items:end}
+.itform .btn{margin-top:0;width:auto;min-width:134px;padding:0 18px;white-space:nowrap}
+@media (max-width:860px){.itform{grid-template-columns:1fr 1fr}.itform .btn{grid-column:1/-1}.rowline{flex-wrap:wrap}.rowline .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -199,6 +230,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 
     <!-- ================= دخل ومصروف ================= -->
     <section id="add" class="view sect">
+      <div class="two">
       <div class="card">
         <h2>إضافة عملية</h2>
         <label>النوع</label>
@@ -230,6 +262,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
         </div>
         <div id="aList"></div>
       </div>
+      </div>
     </section>
 
     <!-- ================= السجل ================= -->
@@ -246,22 +279,29 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
     </section>
 
     <!-- ================= البضاعة ================= -->
-    <section id="stock" class="view sect">
+    <section id="stock" class="view sect fillcol">
       <div class="card">
-        <h2>الورق والمخزون</h2>
-        <label>عدد الأوراق المتاحة</label>
-        <input id="paperSheets" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-        <button class="btn" id="paperSave" type="button">حفظ</button>
-        <div class="psub" id="paperHint" style="margin-top:10px"></div>
+        <h2>الورق</h2>
+        <div class="rowline">
+          <div><label>عدد الأوراق المتاحة</label><input id="paperSheets" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+          <button class="btn" id="paperSave" type="button">حفظ</button>
+        </div>
+        <div class="psub" id="paperHint" style="margin-top:8px"></div>
       </div>
-      <div class="card">
+      <div class="card grow">
         <h2>أصناف</h2>
-        <div id="stockList"></div>
+        <div class="itform">
+          <div><label>اسم الصنف</label><input id="itName" type="text" placeholder="مثال: فولدر، ظرف"></div>
+          <div><label>الكمية</label><input id="itQty" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+          <div><label>الحد الأدنى</label><input id="itMin" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+        </div>
+        <button class="btn ghost" id="itAdd" type="button">ضيف صنف</button>
+        <div id="stockList" class="growlist"></div>
       </div>
     </section>
 
     <!-- ================= فلوس ليا بره ================= -->
-    <section id="debts" class="view sect">
+    <section id="debts" class="view sect fillcol">
       <div class="card">
         <h2>فلوس ليا بره</h2>
         <div class="sgrid">
@@ -269,17 +309,21 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
           <div class="sbox"><b id="dCnt">0</b><span>عدد الناس</span></div>
           <div class="sbox"><b id="dToday">0</b><span>مسجل النهارده</span></div>
         </div>
-        <label>الاسم</label>
-        <input id="dbName" type="text" placeholder="اسم الزبون">
-        <label>المبلغ</label>
-        <input id="dbAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        <div class="itform" style="grid-template-columns:1.4fr 1fr">
+          <div><label>الاسم</label><input id="dbName" type="text" placeholder="اسم الزبون"></div>
+          <div><label>المبلغ</label><input id="dbAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+        </div>
         <button class="btn" id="dbAdd" type="button">ضيف</button>
-        <div id="dbList" style="margin-top:12px"></div>
+      </div>
+      <div class="card grow">
+        <h2>الأسماء</h2>
+        <div id="dbList" class="growlist" style="margin-top:0"></div>
       </div>
     </section>
 
     <!-- ================= الإعدادات ================= -->
     <section id="set" class="view sect">
+      <div class="two">
       <div class="card">
         <h2>الإعدادات</h2>
         <label>اسم المحل</label>
@@ -290,10 +334,17 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
       </div>
       <div class="card">
         <h2>النسخ الاحتياطي</h2>
+        <div class="bkstat">
+          <div><b id="bkTx">0</b><span>عملية مسجلة</span></div>
+          <div><b id="bkItems">0</b><span>صنف في البضاعة</span></div>
+          <div><b id="bkDebt">0</b><span>فلوس ليا</span></div>
+          <div><b id="bkPaper">0</b><span>ورق متبقي</span></div>
+        </div>
         <button class="btn ghost" id="expBtn" type="button">تصدير كل البيانات</button>
         <button class="btn ghost" id="impBtn" type="button">استيراد ملف</button>
         <input id="impFile" type="file" accept=".json,application/json" style="display:none">
         <div class="psub" id="bakHint"></div>
+      </div>
       </div>
     </section>
   </main>
@@ -372,7 +423,7 @@ function fmtDate(ds){ if(!ds) return ''; var p=String(ds).split('-'); if(p.lengt
 function addDays(ds,n){ var p=ds.split('-'); var d=new Date(+p[0],(+p[1])-1,+p[2]); d.setDate(d.getDate()+n);
   return todayStr(d); }
 
-function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('on'); },1600); }
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('on'); },1200); }
 
 /* ---------- counters (from the folder helper if present) ---------- */
 function counters(){
@@ -440,7 +491,7 @@ function renderHome(){
   /* recent */
   var R=S.txs.slice(0,8);
   $('recList').innerHTML = R.length? R.map(function(x){
-    return '<div class="lrow"><div><b>'+esc(x.desc)+(x.cat?' · '+esc(x.cat):'')+'</b><span>'+fmtDate(x.date)+' · '+hhmm(x.at||0)+'</span></div>'+
+    return '<div class="lrow"><div><b>'+esc(x.desc)+(x.cat && x.cat!==x.desc ? ' · '+esc(x.cat) : '')+'</b><span>'+fmtDate(x.date)+' · '+hhmm(x.at||0)+'</span></div>'+
       '<i class="'+(x.type==='in'?'in':'out')+'">'+(x.type==='in'?'+':'−')+' '+num(x.amount)+'</i></div>';
   }).join('') : '<div class="dempty">مفيش عمليات لسه</div>';
 }
@@ -458,7 +509,7 @@ function renderLog(){
   var o=calc();
   $('lIn').textContent=num(o.inM); $('lOut').textContent=num(o.outM); $('lCnt').textContent=S.txs.length;
   $('logList').innerHTML = S.txs.length? S.txs.map(function(x){
-    return '<div class="lrow"><div><b>'+esc(x.desc)+(x.cat?' · '+esc(x.cat):'')+'</b><span>'+fmtDate(x.date)+' · '+hhmm(x.at||0)+(x.pay?' · '+esc(x.pay):'')+(x.dlv?' · تسليم '+fmtDate(x.dlv):'')+'</span></div>'+
+    return '<div class="lrow"><div><b>'+esc(x.desc)+(x.cat && x.cat!==x.desc ? ' · '+esc(x.cat) : '')+'</b><span>'+fmtDate(x.date)+' · '+hhmm(x.at||0)+(x.pay?' · '+esc(x.pay):'')+(x.dlv?' · تسليم '+fmtDate(x.dlv):'')+'</span></div>'+
       '<i class="'+(x.type==='in'?'in':'out')+'">'+(x.type==='in'?'+':'−')+' '+num(x.amount)+'</i></div>';
   }).join('') : '<div class="dempty">مفيش عمليات لسه</div>';
 }
@@ -484,6 +535,10 @@ function renderDebts(){
 }
 function renderSet(){
   $('setName').value=S.shop||'';
+  if($('bkTx')){ $('bkTx').textContent=num(S.txs.length);
+    $('bkItems').textContent=num((S.items||[]).length);
+    $('bkDebt').textContent=num((S.debts||[]).reduce(function(a,d){return a+(+d.due||0);},0));
+    $('bkPaper').textContent=num((S.paper&&S.paper.sheets)||0); }
   $('setPrices').innerHTML = S.servs.map(function(sv){
     return '<label>'+esc(sv.name)+'</label><input type="number" min="0" step="any" data-price="'+sv.id+'" value="'+sv.price+'">';
   }).join('');
@@ -615,6 +670,13 @@ $('stockList').addEventListener('click', function(e){
   var dec=e.target.closest? e.target.closest('[data-dec]'):null;
   if(inc){ var i=+inc.getAttribute('data-inc'); S.items[i].qty=Math.max(0,(+S.items[i].qty||0)+1); save(); renderStock(); }
   if(dec){ var j=+dec.getAttribute('data-dec'); S.items[j].qty=Math.max(0,(+S.items[j].qty||0)-1); save(); renderStock(); }
+});
+
+/* items */
+$('itAdd').addEventListener('click', function(){
+  var n=$('itName').value.trim(); if(!n){ toast('اكتب اسم الصنف'); return; }
+  S.items.unshift({ name:n, qty:Math.max(0,parseInt($('itQty').value,10)||0), min:Math.max(0,parseInt($('itMin').value,10)||0) });
+  save(); renderStock(); $('itName').value=''; $('itQty').value=''; $('itMin').value=''; toast('اتضاف ✔');
 });
 
 /* debts */
