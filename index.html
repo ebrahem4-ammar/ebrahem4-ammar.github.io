@@ -45,6 +45,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 #home{padding-bottom:76px}
 #home .board{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;flex:none}
 #home .row3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:10px;flex:1;min-height:0;align-items:stretch}
+#home .row3 .dlv{align-self:start}
 .w{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 15px;display:flex;flex-direction:column;min-height:0}
 .w .hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:8px}
 .w .hd b{font-size:13px;color:#e6ecff;font-weight:900}
@@ -75,6 +76,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .list{overflow:auto;min-height:0;flex:1 1 auto}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
 .lrow:first-child{border-top:0}
+.lrow.c{padding:4px 0}
+.lrow.c .nm{display:flex;align-items:baseline;gap:7px;min-width:0}
+.lrow.c .nm b{display:inline;max-width:none}
+.lrow.c .nm span{display:inline;margin-top:0;white-space:nowrap}
 .lrow b{display:block;font-size:12.5px;color:#e9efff;font-weight:800;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lrow span{display:block;font-size:10.5px;color:var(--dim);margin-top:2px}
 .lrow i{font-style:normal;font-weight:900;font-size:13px;white-space:nowrap}
@@ -163,11 +168,12 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .fillcol>.card{margin-bottom:0}
 .fillcol>.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .fillcol .card>*:not(.growlist){flex:0 0 auto}
-.growlist{flex:1 1 auto;min-height:0;overflow:auto;margin-top:10px;padding-bottom:46px}
+.growlist{flex:1 1 auto;min-height:0;overflow:auto;margin-top:10px;padding-bottom:6px}
+.growlist.sc,.list.sc{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
 .rowline{display:flex;gap:10px;align-items:flex-end}
 .rowline>div{flex:1 1 auto;min-width:0}
 .rowline .btn{margin-top:0;width:132px;flex:0 0 auto}
-.itform{display:grid;grid-template-columns:1.5fr .7fr .7fr;gap:10px;align-items:end}
+.itform{display:grid;grid-template-columns:1.5fr .7fr .7fr auto;gap:10px;align-items:end}
 .itform .btn{margin-top:0;width:auto;min-width:134px;padding:0 18px;white-space:nowrap}
 @media (max-width:860px){.itform{grid-template-columns:1fr 1fr}.itform .btn{grid-column:1/-1}.rowline{flex-wrap:wrap}.rowline .btn{width:100%}}
 </style>
@@ -294,8 +300,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
           <div><label>اسم الصنف</label><input id="itName" type="text" placeholder="مثال: فولدر، ظرف"></div>
           <div><label>الكمية</label><input id="itQty" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
           <div><label>الحد الأدنى</label><input id="itMin" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+          <button class="btn ghost" id="itAdd" type="button">ضيف</button>
         </div>
-        <button class="btn ghost" id="itAdd" type="button">ضيف صنف</button>
         <div id="stockList" class="growlist"></div>
       </div>
     </section>
@@ -467,11 +473,11 @@ function renderHome(){
   $('clockNow').textContent = ('0'+new Date().getHours()).slice(-2)+':'+('0'+new Date().getMinutes()).slice(-2);
   $('dateNow').textContent = new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
-  /* deliveries: today + next 3 days from txs that carry a delivery date */
+  /* deliveries: today + next 5 days from txs that carry a delivery date */
   var groups={};
   S.txs.forEach(function(x){ if(!x.dlv) return; if(x.dlv<t) return;
     var g=groups[x.dlv]||(groups[x.dlv]={n:0,amt:0}); g.n++; g.amt+=+x.amount||0; });
-  var keys=Object.keys(groups).sort().slice(0,4);
+  var keys=Object.keys(groups).sort().slice(0,6);
   $('dlvDays').textContent = keys.length+' يوم';
   $('dlvList').innerHTML = keys.length? keys.map(function(k){
     var g=groups[k];
@@ -518,7 +524,7 @@ function renderStock(){
   var sh=+S.paper.sheets||0;
   $('paperHint').textContent = sh? ('يكفي '+sh+' أمر مستعجل 4 صور أو '+Math.floor(sh/2)+' أمر مستعجل 8 صور'):'مفيش ورق متسجل';
   $('stockList').innerHTML = S.items.length? S.items.map(function(it,i){
-    return '<div class="lrow"><div><b>'+esc(it.name)+'</b><span>الحد الأدنى '+it.min+'</span></div>'+
+    return '<div class="lrow c"><div class="nm"><b>'+esc(it.name)+'</b><span>الحد الأدنى '+it.min+'</span></div>'+
       '<div style="display:flex;align-items:center;gap:8px"><button class="sb" style="height:auto;padding:4px 10px" data-dec="'+i+'">−</button>'+
       '<b style="font-size:14px">'+it.qty+'</b><button class="sb" style="height:auto;padding:4px 10px" data-inc="'+i+'">+</button></div></div>';
   }).join('') : '<div class="dempty">مفيش أصناف لسه</div>';
@@ -529,7 +535,7 @@ function renderDebts(){
   $('dTot').textContent=num(tot); $('dCnt').textContent=list.length;
   $('dToday').textContent=num(S.debts.filter(function(d){return d.date===todayStr();}).length);
   $('dbList').innerHTML = list.length? list.map(function(d){
-    return '<div class="lrow"><div><b>'+esc(d.name)+'</b><span>'+fmtDate(d.date)+' · باقي '+num(d.due)+' ج.م</span></div>'+
+    return '<div class="lrow c"><div class="nm"><b>'+esc(d.name)+'</b><span>باقي '+num(d.due)+' ج.م · '+fmtDate(d.date)+'</span></div>'+
       '<button class="sb" style="height:auto;padding:5px 12px" data-pay="'+d.id+'">استلمت</button></div>';
   }).join('') : '<div class="dempty">مفيش فلوس ليا بره</div>';
 }
@@ -543,7 +549,23 @@ function renderSet(){
     return '<label>'+esc(sv.name)+'</label><input type="number" min="0" step="any" data-price="'+sv.id+'" value="'+sv.price+'">';
   }).join('');
 }
-function renderAll(){ renderBar(); renderHome(); renderAdd(); renderLog(); renderStock(); renderDebts(); renderSet(); }
+
+/* mark scrollable lists so a partly visible row fades instead of being sliced */
+function markScroll(el){
+  if(!el) return;
+  el.classList.toggle('sc', el.scrollHeight - el.clientHeight > 2);
+}
+/* home list: show only the rows that fit whole, the rest are one tap away in السجل */
+function capRows(el){
+  if(!el||!el.children.length) return;
+  var kids=el.children,i;
+  for(i=0;i<kids.length;i++) kids[i].style.display='';
+  var rh=kids[0].getBoundingClientRect().height; if(!rh) return;
+  var n=Math.max(1,Math.floor(el.clientHeight/rh));
+  for(i=n;i<kids.length;i++) kids[i].style.display='none';
+}
+function fitAll(){ capRows($('recList')); markScroll($('stockList')); markScroll($('dbList')); markScroll($('dlvList')); }
+function renderAll(){ renderBar(); renderHome(); renderAdd(); renderLog(); renderStock(); renderDebts(); renderSet(); fitAll(); }
 
 /* ---------- navigation ---------- */
 function show(v){
@@ -554,7 +576,9 @@ function show(v){
     b.classList.toggle('on', b.getAttribute('data-v')===v);
   });
   try{ window.scrollTo(0,0); }catch(e){}
+  requestAnimationFrame(fitAll);
 }
+window.addEventListener('resize', function(){ requestAnimationFrame(fitAll); });
 
 /* ---------- sale ---------- */
 var cur=null, pay='كاش';
