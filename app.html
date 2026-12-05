@@ -1589,6 +1589,34 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
 .heroCard .hcell b{font-size:21px !important}
 </style>
 
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e3fa8">
+
+<style id="v172rail">
+/* v172/v173: rail column on wide screens (3 counters + 4 screens), chip row + full tab row below 1200 */
+@media (max-width:1199px){ #rail{display:none !important} }
+@media (min-width:1200px){
+  #rail{display:flex !important; position:fixed !important; right:12px !important; left:auto !important;
+        top:calc(50% - 198px) !important; bottom:auto !important; transform:none !important;
+        width:84px !important; height:auto !important; max-height:none !important;
+        gap:7px !important; padding:6px !important; z-index:46 !important; flex-direction:column !important}
+  #rail .rail-b{flex:0 0 auto !important; width:100% !important; height:58px !important; min-height:0 !important;
+        padding:6px 2px !important; border-radius:14px !important; gap:0 !important; justify-content:center !important}
+  #rail .rail-b b{font-size:19px !important; line-height:1.1 !important}
+  #rail .rail-b span{font-size:9.5px !important; line-height:1.1 !important}
+  #rail .rail-b.rnav{flex-direction:column !important; align-items:center !important; justify-content:center !important;
+        height:44px !important; font-size:10.5px !important; font-weight:800 !important; color:#cfe0ff !important; padding:4px 2px !important}
+  #rail .rail-b.rnav .ic svg{width:15px !important; height:15px !important}
+  .hph{display:none !important}
+}
+#lzCard{overflow:hidden !important}
+#prepBan.pb-in{position:static !important; left:auto !important; bottom:auto !important; right:auto !important;
+  transform:none !important; margin:0 0 8px !important; width:auto !important; max-width:none !important;
+  opacity:0; transition:opacity .25s; align-items:flex-start !important; padding:9px 12px !important; border-radius:14px !important}
+#prepBan.pb-in.on{opacity:1 !important; transform:none !important}
+#prepBan.pb-in b{font-size:15px !important; line-height:1.2}
+#prepBan.pb-in span{font-size:12px !important}
+</style>
 </head>
 <body><script id="v142early">(function(){try{
  var d=JSON.parse(localStorage.getItem('mh_ui_v1')||'{}')||{};
@@ -1701,7 +1729,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
 </nav>
 
 <!-- v118: العمود اليمين اتشال من الشاشة. العدادات التلاتة فضلت في الصفحة (مخفية) لأن باقي البرنامج بيقرا أرقامها -->
-<aside class="rail" id="rail" aria-label="عدّادات مخفية" style="display:none !important">
+<aside class="rail" id="rail" aria-label="عدّادات اليوم">
   <button class="rail-b" type="button" tabindex="-1" aria-hidden="true"><b id="rl-ph">0</b><span>صور</span></button>
   <button class="rail-b urg" type="button" tabindex="-1" aria-hidden="true"><b id="rl-ur">0</b><span>مستعجل</span></button>
   <button class="rail-b" type="button" tabindex="-1" aria-hidden="true"><b id="rl-pr">0</b><span>طباعة</span></button>
@@ -1812,6 +1840,7 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
         <div class="prk"><div class="lbl">صور مطبوعة النهارده</div><div class="prv" id="prToday">0</div></div>
         <div class="prk"><div class="lbl">أوامر طباعة النهارده</div><div class="prv" id="prCounter">0</div></div>
       </div>
+      <div class="prwho" id="prWho">بيتعد من: بيسأل الجسر...</div>
       <div class="prlast" id="prLast">مفيش طباعة لسه</div>
       <div class="prlist" id="prList"></div>
       <div class="pestnote" id="prEstNote" style="display:none"></div>
@@ -2681,14 +2710,16 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
     name=String(name||'').trim(); if(!id||!name) return false;
     var x=servs.filter(function(s){return s.id===id;})[0]; if(!x) return false;
     x.name=name; save(K_SERV,servs);
-    try{ renderQS(); qsUpdate(); }catch(e){}   /* v146: renderQS محلي مش على window — النداء القديم كان بيفشل في صمت */
+    try{ if(window.renderQS) renderQS(); }catch(e){}
+    try{ if(window.renderAll) renderAll(); }catch(e){}
     return true;
   };
   window.__uiPrice=function(id,price){
     var x=servs.filter(function(s){return s.id===id;})[0]; if(!x) return false;
     var p=Number(price); if(!isFinite(p)||p<0) p=0;
     x.price=p; save(K_SERV,servs);
-    try{ renderQS(); qsUpdate(); }catch(e){}
+    try{ if(window.renderQS) renderQS(); }catch(e){}
+    try{ if(window.renderAll) renderAll(); }catch(e){}
     return true;
   };
   /* v56: "سجل متكسلش" يحمر لو نزلت صور من 10 دقايق أو أكتر ومفيش بيع (دخل) اتسجل بعد آخر نزول. بدون أي تنبيه أو رسالة */
@@ -2775,22 +2806,6 @@ header.hero>.heroTop .brand .sub{font-size:12px !important}
       return '<button type="button" class="exp-btn'+(qsSel&&qsSel.id===x.id?' on':'')+'" data-id="'+esc(x.id)+'">'+nm(x.name)+(pr? '<small>'+esc(pr)+' ج.م</small>':'')+'</button>';
     }).join('');
     renderQChips();
-    /* v146: الترتيب والإخفاء بيتطبقوا وقت الرسم نفسه، مش بعدين — كده أول رسمة بتبقى صح */
-    try{
-      var _u=JSON.parse(localStorage.getItem('mh_ui_v1')||'{}')||{};
-      var _o=_u.order||[], _h=_u.hidden||[];
-      [g,g2].forEach(function(gg){
-        var ks=[].slice.call(gg.children).filter(function(b){ return b.classList&&(b.classList.contains('qs-btn')||b.classList.contains('exp-btn')); });
-        if(_o.length){
-          ks.sort(function(a,b){
-            var ia=_o.indexOf(a.getAttribute('data-id')), ib=_o.indexOf(b.getAttribute('data-id'));
-            if(ia<0) ia=999; if(ib<0) ib=999; return ia-ib;
-          });
-          ks.forEach(function(k){ gg.appendChild(k); });
-        }
-        ks.forEach(function(k){ if(_h.indexOf(k.getAttribute('data-id'))>-1) k.style.display='none'; });
-      });
-    }catch(e){}
     g.querySelectorAll('.qs-btn').forEach(function(b){ b.addEventListener('click', function(){ pickService(b.dataset.id); }); });
     g2.querySelectorAll('.exp-btn').forEach(function(b){ b.addEventListener('click', function(){ pickService(b.dataset.id); }); });
     /* أرقام الاختصار: 1..9 بترتيب الأزرار (البيع الأول، وبعدين الدخل والمصروف) */
@@ -7542,7 +7557,7 @@ try{
 </style>
 <script id="v135upd">
 (function(){
-  var BUILD='v157';
+  var BUILD='v174';
   var VURL='https://ebrahem4-ammar.github.io/version.json';
   var asked=false;
   function box(){
@@ -7650,7 +7665,6 @@ body.uiEd #uiSheet{display:flex}
       <button type="button" class="sz on" data-sz="m">وسط</button>
       <button type="button" class="sz" data-sz="l">كبير</button>
     </div>
-    <div id="uiPrev"></div>
     <div id="uiTiles"></div>
   </div>
 </div>
@@ -7687,18 +7701,12 @@ body.uiEd #uiSheet{display:flex}
       if(!g) return;
       var kids=[].slice.call(g.children).filter(function(b){ return b.classList&&(b.classList.contains('qs-btn')||b.classList.contains('exp-btn')); });
       if(order.length){
-        /* v146: الترتيب بقى ثابت ومتكرر بدون تغيير لو مفيش داعي — قبل كده كان بيعيد لصق كل زرار كل مرة،
-           وده كان بيعمل لوب لا نهائي مع الـ MutationObserver (الصفحة كانت بتعلّق أول ما حد يرتّب زرار) */
-        var base=kids.slice();
-        var want=base.slice().sort(function(a,b){
+        kids.sort(function(a,b){
           var ia=order.indexOf(a.getAttribute('data-id')), ib=order.indexOf(b.getAttribute('data-id'));
           if(ia<0) ia=999; if(ib<0) ib=999;
-          if(ia!==ib) return ia-ib;
-          return base.indexOf(a)-base.indexOf(b);
+          return ia-ib;
         });
-        var same=true;
-        for(var qi=0; qi<want.length; qi++){ if(want[qi]!==kids[qi]){ same=false; break; } }
-        if(!same) want.forEach(function(k){ g.appendChild(k); });
+        kids.forEach(function(k){ g.appendChild(k); });
       }
       kids.forEach(function(k){ k.style.display = hid.indexOf(k.getAttribute('data-id'))>-1 ? 'none' : ''; });
     });
@@ -7879,327 +7887,11 @@ body.uiEd{overflow:hidden !important}
 #uiTiles .tr button[data-eye]{grid-column:5 !important}
 #uiSheet{max-height:56vh !important}
 </style>
-<style id="v145">
-/* v145: وضع التعديل بقى شاشة كاملة — مفيش شريط سكرول ومفيش شيت بيغطي حاجة، والزراير بتتحرك جوه الشاشة كمعاينة حقيقية */
-body.uiEd > :not(#uiSheet):not(#uiBar):not(#sprite):not(script):not(style){display:none !important}
-body.uiEd{padding-top:46px !important;overflow:hidden !important}
-body.uiEd #uiSheet{top:46px !important;bottom:0 !important;left:0 !important;right:0 !important;
-  max-height:none !important;height:auto !important;border-top:0 !important;border-radius:0 !important}
-body.uiEd #uiSheet .hd{border-bottom:1px solid rgba(var(--accrgb),.35) !important}
-body.uiEd #uiSheet .bd{flex:1 1 auto;overflow:auto;display:flex;flex-direction:column}
-#uiPrev{flex:0 0 auto;background:rgba(8,16,28,.55);border:1px solid rgba(var(--accrgb),.22);
-  border-radius:14px;padding:10px 10px 6px;margin-bottom:10px}
-#uiPrev .qs-grid{display:flex;flex-wrap:wrap;gap:8px}
-#uiPrev #qsGrid{margin-bottom:6px}
-#uiPrev #qsGrid2{margin-bottom:0}
-body.uiEd #uiTiles{flex:1 1 auto;max-height:none !important;overflow:auto !important;margin-top:0 !important}
+<style id="v163css">
+.prwho{font-size:12px;font-weight:800;color:var(--muted);margin:2px 2px 8px;letter-spacing:.2px}
+.prwho.off{color:#f0b35a}
 </style>
-<script id="v145js">
-(function(){
-  var phs=[];
-  function inPrev(g){ var p=document.getElementById('uiPrev'); return !!(p&&p.contains(g)); }
-  function move(){
-    var prev=document.getElementById('uiPrev'); if(!prev) return;
-    ['qsGrid','qsGrid2'].forEach(function(id){
-      var g=document.getElementById(id); if(!g||!g.parentNode||inPrev(g)) return;
-      var ph=document.createElement('div'); ph.style.display='none';
-      g.parentNode.insertBefore(ph,g); prev.appendChild(g); phs.push([ph,g]);
-    });
-  }
-  function back(){
-    phs.forEach(function(p){ try{ if(p[0].parentNode) p[0].parentNode.insertBefore(p[1],p[0]); p[0].remove(); }catch(e){} });
-    phs=[];
-  }
-  function sync(){
-    if(document.body.classList.contains('uiEd')) move(); else back();
-  }
-  try{
-    new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
-  }catch(e){}
-  var b=document.getElementById('uiEditBtn'); if(b) b.addEventListener('click',function(){ setTimeout(sync,30); });
-  var x=document.getElementById('uiExit'); if(x) x.addEventListener('click',function(){ setTimeout(sync,30); });
-  setTimeout(sync,600);
-  window.__uiPrevBack=back; window.__uiPrevSync=sync;
-})();
-</script>
-<style id="v147">
-/* v147: صفوف وضع التعديل بقت قائمة حقيقية — صف واحد قصير لكل زرار، والاسم والسعر والأسهم مع بعض */
-body.uiEd #uiSheet .hd{padding:6px 14px !important}
-body.uiEd #uiSheet .hd b{font-size:13px !important}
-body.uiEd #uiSheet .hd span{font-size:11px !important}
-.ctl2{display:flex;align-items:center;gap:16px;height:46px;flex:0 0 auto;margin:0 0 6px}
-.ctl2 .row{display:flex;align-items:center;gap:8px;margin:0 !important;flex-wrap:nowrap}
-.ctl2 .lb{min-width:0 !important;font-size:12px;color:#9fb4d4}
-#uiSw .sw{width:22px !important;height:22px !important}
-#uiPick{width:28px !important;height:24px !important}
-#uiSheet .sz{padding:5px 12px !important;font-size:12px !important}
-#uiPrev{max-height:118px !important;overflow:hidden !important;padding:6px 8px 4px !important;margin-bottom:6px !important}
-#uiPrev .qs-btn,#uiPrev .exp-btn{min-height:34px !important;padding:2px 6px !important;font-size:11px !important;flex:0 0 auto !important;width:auto !important}
-#uiPrev .qs-btn small,#uiPrev .exp-btn small{font-size:10px !important}
-#uiTiles{max-width:780px !important;margin:0 auto !important;overflow:visible !important;max-height:none !important}
-#uiTiles .tr{height:46px !important;min-height:46px !important;padding:0 !important;
-  border-bottom:1px solid rgba(255,255,255,.07) !important;
-  grid-template-columns:minmax(0,1fr) 72px 30px 30px 30px !important}
-#uiTiles .tr input.n,#uiTiles .tr input.p{height:34px !important;font-size:13px !important;padding:0 10px !important}
-#uiTiles .tr button{height:32px !important;width:30px !important;font-size:12px !important}
-</style>
-<script id="v147js">
-(function(){
-  function group(){
-    var bd=document.querySelector('#uiSheet .bd'); if(!bd) return;
-    if(bd.querySelector('.ctl2')) return;
-    var rows=bd.querySelectorAll('.row');
-    if(rows.length<2) return;
-    var w=document.createElement('div'); w.className='ctl2';
-    bd.insertBefore(w, rows[0]); w.appendChild(rows[0]); w.appendChild(rows[1]);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', group); else group();
-  setTimeout(group, 400);
-})();
-</script>
-<style id="v148">
-/* v148: زراير الشاشة الرئيسية بقت أكبر بكتير — طول واضح، وخط أكبر، وأيقونة أكبر، ونفس التلاتة في الصف */
-#qsGrid > .qs-btn, #qsGrid2 > .exp-btn{
-  min-height:clamp(74px, calc(var(--tile-h) + 22px), 88px) !important;
-  padding:12px 8px !important; border-radius:16px !important}
-#qsGrid > .qs-btn .nm, #qsGrid2 > .exp-btn .nm{font-size:17px !important; line-height:1.25 !important}
-#qsGrid > .qs-btn small, #qsGrid2 > .exp-btn small{font-size:14px !important; font-weight:800 !important; margin-top:2px !important}
-#qsGrid > .qs-btn .i, #qsGrid2 > .exp-btn .i{width:26px !important; height:26px !important; margin-bottom:2px !important}
-/* صفوف وضع التعديل أقصر شوية كمان عشان الـ 11 صف يخلصوا قبل حرف الشاشة */
-#uiTiles .tr{height:44px !important; min-height:44px !important}
-#uiTiles .tr input.n, #uiTiles .tr input.p{height:32px !important}
-#uiTiles .tr button{height:30px !important}
-#uiPrev{max-height:110px !important}
-</style>
-<style id="v149skin">
-/* v149: جلد الواجهة الجديد — نفس لغة التصميم اللي إبراهيم بعتها (هيدر متدرّج، شريط عدّادات يمين، شريط أرقام، زراير واسعة) */
-:root{
-  --bg:#080d1c !important; --card:#111a30 !important; --card2:#172440 !important;
-  --line:rgba(139,164,214,.19) !important; --line2:rgba(139,164,214,.17) !important;
-  --text:#f4f7ff !important; --ink:#f4f7ff !important; --ink2:#c0cde3 !important; --ink3:#8fa2c2 !important;
-  --muted:#a9b8d2 !important;
-  --green:#45e0b0 !important; --green-d:rgba(69,224,176,.13) !important;
-  --red:#ff788c !important; --red-d:rgba(255,120,140,.13) !important;
-  --amber:#ffc96b !important; --amber-d:rgba(255,201,107,.13) !important;
-  --blue:#78aaff !important; --blue-d:rgba(120,170,255,.14) !important;
-  --r-card:16px; --r-btn:12px;
-}
-body{background:var(--bg) !important}
-#bgLogo{opacity:.22 !important; filter:saturate(.6) !important}
-
-/* هيدر متدرّج زي ملفه */
-header.hero{
-  background:linear-gradient(115deg,#1e3fa8 0%,#2f6bff 42%,#7c3aed 100%) !important;
-  border-bottom:1px solid rgba(255,255,255,.16) !important;
-  box-shadow:0 20px 44px -30px rgba(0,0,0,.95) !important;
-}
-header.hero .heroTop b, header.hero .heroTop span{color:#f6f9ff !important}
-.topbar{background:rgba(10,18,38,.92) !important; border-bottom:1px solid var(--line) !important}
-
-/* شريط العدّادات على اليمين */
-aside#rail{
-  display:flex !important; position:fixed !important; right:10px !important; top:196px !important;
-  width:78px !important; z-index:70 !important; flex-direction:column !important; gap:8px !important;
-  padding:0 !important; background:none !important; border:0 !important;
-}
-aside#rail .rail-b{
-  background:var(--card) !important; border:1px solid var(--line) !important; border-radius:14px !important;
-  padding:10px 4px !important; min-height:58px !important; width:100% !important;
-  display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important;
-  color:var(--text) !important; box-shadow:0 12px 26px -18px #000 !important;
-}
-aside#rail .rail-b b{font-size:20px !important; font-weight:900 !important; color:var(--green) !important; line-height:1.1 !important}
-aside#rail .rail-b span{font-size:11px !important; color:var(--muted) !important}
-aside#rail .rail-b.urg b{color:var(--red) !important}
-
-/* محتوى أوسع شوية عشان الزراير تكبر */
-main{padding-right:96px !important}
-.heroCard .hcell b{font-size:26px !important}
-.hrow{background:rgba(10,18,38,.6) !important; border:1px solid var(--line) !important; border-radius:16px !important}
-#qsGrid > .qs-btn, #qsGrid2 > .exp-btn{
-  border-color:rgba(69,224,176,.45) !important; border-radius:16px !important;
-  background:linear-gradient(170deg,rgba(23,36,64,.95),rgba(13,22,44,.95)) !important;
-}
-#qsGrid > .qs-btn.urg, #qsGrid2 > .exp-btn.urg{border-color:rgba(255,120,140,.5) !important}
-.qchip, nav.jump button{border-radius:12px !important}
-</style>
-<script id="v149skinjs">
-(function(){
-  function showRail(){
-    var r=document.getElementById('rail'); if(!r) return;
-    r.style.removeProperty('display');
-    r.removeAttribute('style');
-    r.setAttribute('aria-hidden','false');
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', showRail); else showRail();
-  setTimeout(showRail, 500); setTimeout(showRail, 1500);
-})();
-</script>
-<style id="v150fit">
-#qsGrid > .qs-btn, #qsGrid2 > .exp-btn{padding:8px 6px !important; min-height:clamp(78px, calc(var(--tile-h) + 16px), 86px) !important}
-#qsGrid > .qs-btn .nm, #qsGrid2 > .exp-btn .nm{font-size:16px !important; line-height:1.2 !important; white-space:normal !important}
-#qsGrid > .qs-btn small, #qsGrid2 > .exp-btn small{font-size:13px !important; line-height:1.2 !important}
-#qsGrid > .qs-btn .pic, #qsGrid2 > .exp-btn .pic{width:24px !important; height:24px !important}
-#qsGrid > .qs-btn .pic svg, #qsGrid2 > .exp-btn .pic svg{width:15px !important; height:15px !important}
-#bgLogo{opacity:.07 !important}
-</style>
-<script id="v150pwa-off" type="text/plain">
-(function(){
-  try{
-    if(!('serviceWorker' in navigator)) return;
-    var pr = location.protocol;
-    if(pr!=='https:' && pr!=='http:') return;          /* من الملف مباشرة مفيش service worker */
-    if(location.hostname==='localhost' || /\d+\.\d+\.\d+\.\d+/.test(location.hostname) || pr==='https:'){
-      window.addEventListener('load', function(){
-        navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){});
-      });
-    }
-  }catch(e){}
-})();
-</script>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e3fa8">
-<style id="v151edit">
-/* v151: معاينة وضع التعديل صغيرة عشان متاكلش الشاشة، والقايمة بعرض الشاشة */
-#uiPrev{max-height:118px !important; overflow:hidden !important; padding:6px 8px 2px !important}
-#uiPrev #qsGrid, #uiPrev #qsGrid2{display:flex !important; flex-wrap:wrap !important; gap:6px !important; margin:0 0 4px !important}
-#uiPrev #qsGrid > .qs-btn, #uiPrev #qsGrid2 > .exp-btn{
-  min-height:34px !important; max-height:34px !important; padding:2px 6px !important; border-radius:9px !important;
-  flex:0 0 auto !important; width:auto !important; min-width:96px !important}
-#uiPrev #qsGrid .nm, #uiPrev #qsGrid2 .nm{font-size:10.5px !important; line-height:1.1 !important}
-#uiPrev #qsGrid small, #uiPrev #qsGrid2 small{font-size:9px !important; line-height:1.1 !important}
-#uiPrev .pic{display:none !important}
-#uiTiles{max-width:none !important; margin:0 !important; width:100% !important}
-#uiTiles .tr{grid-template-columns:minmax(0,1fr) 74px 30px 30px 30px !important}
-</style>
-<style id="v152compose">
-/* v152: تركيب الشاشة زي ملفه — شريط علوي متدرّج كامل العرض، شريط يمين هو التنقّل، عمود واحد في النص، زراير كبيرة */
-
-/* 1) الشريط العلوي */
-header.hero{
-  position:relative !important; display:flex !important; align-items:center !important;
-  justify-content:space-between !important; min-height:78px !important; padding:8px 22px !important;
-  background:linear-gradient(105deg,#1e3fa8 0%,#2f6bff 46%,#7c3aed 100%) !important;
-  border-bottom:1px solid rgba(255,255,255,.16) !important; border-radius:0 0 20px 20px !important;
-  box-shadow:0 22px 48px -34px rgba(0,0,0,.95) !important;
-}
-header.hero .heroTop{width:100% !important; display:flex !important; align-items:center !important; justify-content:space-between !important}
-header.hero h1{color:#fff !important}
-header.hero .sub, header.hero .ht span{color:rgba(255,255,255,.8) !important}
-header.hero .tagline.eyesPill, header.hero .tagline.eyesOnly{
-  position:absolute !important; left:50% !important; top:50% !important; transform:translate(-50%,-50%) !important;
-  display:flex !important; flex-direction:column !important; align-items:center !important; gap:2px !important;
-  background:rgba(10,17,40,.88) !important; border:1px solid rgba(255,255,255,.20) !important;
-  border-radius:16px !important; padding:5px 26px 7px !important; z-index:6 !important; margin:0 !important;
-}
-header.hero .tagline span{font-size:15px !important; font-weight:900 !important; color:#eaf1ff !important}
-.topbar .tagline{display:none !important}
-
-/* 2) شريط اليمين هو التنقّل */
-nav.jump{display:none !important}
-aside#rail{
-  display:flex !important; position:fixed !important; right:10px !important; top:150px !important;
-  width:96px !important; z-index:70 !important; flex-direction:column !important; gap:6px !important;
-  padding:0 !important; background:none !important; border:0 !important; max-height:calc(100vh - 170px) !important;
-}
-aside#rail .rail-b{
-  background:var(--card) !important; border:1px solid var(--line) !important; border-radius:14px !important;
-  padding:6px 4px !important; width:100% !important; min-height:46px !important;
-  display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important;
-  color:var(--text) !important; cursor:pointer !important; box-shadow:0 12px 26px -20px #000 !important;
-}
-aside#rail .rail-b.cnt{min-height:56px !important}
-aside#rail .rail-b b{font-size:20px !important; font-weight:900 !important; color:var(--green) !important; line-height:1.05 !important}
-aside#rail .rail-b.urg b{color:var(--red) !important}
-aside#rail .rail-b span{font-size:11px !important; color:var(--muted) !important; line-height:1.1 !important}
-aside#rail .rail-b.rail-nav{font-size:12px !important; font-weight:800 !important; color:#dce7ff !important}
-aside#rail .rail-b.rail-nav.on{border-color:rgba(69,224,176,.75) !important; background:rgba(69,224,176,.12) !important}
-aside#rail .rail-b .ic{display:none !important}
-
-/* 3) عمود واحد في النص، والكارت الأيسر (السجل) يتشال من الرئيسية */
-main{padding-right:120px !important; padding-left:20px !important}
-#lzCard{display:none !important}
-.lzrow{display:block !important}
-#tab-quick .card, #tab-quick .lzrow > .card{width:100% !important; max-width:none !important}
-
-/* 4) زراير كبيرة */
-#qsGrid > .qs-btn, #qsGrid2 > .exp-btn{
-  min-height:clamp(88px, calc(var(--tile-h) + 30px), 98px) !important;
-  padding:10px 10px !important; border-radius:18px !important;
-}
-#qsGrid > .qs-btn .nm, #qsGrid2 > .exp-btn .nm{font-size:18px !important; line-height:1.2 !important}
-#qsGrid > .qs-btn small, #qsGrid2 > .exp-btn small{font-size:15px !important; font-weight:800 !important}
-#qsGrid > .qs-btn .pic, #qsGrid2 > .exp-btn .pic{width:30px !important; height:30px !important}
-#qsGrid > .qs-btn .pic svg, #qsGrid2 > .exp-btn .pic svg{width:18px !important; height:18px !important}
-
-/* 5) وضع التعديل: الزراير بحجمها الحقيقي في عمود، والقايمة في عمود تاني */
-body.uiEd #uiSheet .bd{
-  display:grid !important; grid-template-columns:1fr 560px !important; gap:14px !important; align-items:start !important;
-}
-#uiPrev{max-height:none !important; overflow:visible !important; padding:10px !important; margin:0 !important}
-#uiPrev #qsGrid, #uiPrev #qsGrid2{display:flex !important; flex-wrap:wrap !important; gap:8px !important; margin:0 0 8px !important}
-#uiPrev #qsGrid > .qs-btn, #uiPrev #qsGrid2 > .exp-btn{
-  min-height:88px !important; max-height:none !important; padding:10px !important; border-radius:16px !important;
-  flex:1 1 30% !important; width:auto !important; min-width:0 !important;
-}
-#uiPrev #qsGrid .nm, #uiPrev #qsGrid2 .nm{font-size:17px !important; line-height:1.2 !important}
-#uiPrev #qsGrid small, #uiPrev #qsGrid2 small{font-size:14px !important}
-#uiPrev .pic{display:flex !important}
-
-/* 6) شريط الأغاني مش فوق — ينزل تحت على الشمال */
-#musPanel{top:auto !important; bottom:10px !important; left:10px !important; right:auto !important}
-</style>
-<script id="v152composejs">
-(function(){
-  function rail(){
-    var r=document.getElementById('rail'); if(!r) return;
-    r.removeAttribute('style');
-    r.setAttribute('aria-hidden','false');
-    /* العدّادات */
-    [].forEach.call(r.querySelectorAll('.rail-b'), function(b){ if(!b.classList.contains('rail-nav')) b.classList.add('cnt'); });
-    /* التنقّل: نفس أزرار الشريط الأفقي */
-    if(!r.querySelector('.rail-nav')){
-      var src=document.querySelectorAll('#jumpNav button');
-      [].forEach.call(src, function(b){
-        var c=document.createElement('button');
-        c.type='button'; c.className='rail-b rail-nav';
-        c.setAttribute('data-go', b.getAttribute('data-go')||'');
-        c.textContent=(b.textContent||'').trim();
-        c.addEventListener('click', function(){ b.click(); });
-        r.appendChild(c);
-      });
-    }
-  }
-  function band(){
-    var pill=document.querySelector('header.hero .eyesPill') || document.querySelector('header.hero .tagline');
-    var lab=document.querySelector('.topbar .tagline');
-    if(pill && lab && !pill.querySelector('.bandlabel')){
-      var sp=document.createElement('span'); sp.className='bandlabel'; sp.textContent='كلو متراقب';
-      pill.appendChild(sp);
-    }
-  }
-  function go(){
-    try{ rail(); }catch(e){}
-    try{ band(); }catch(e){}
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
-  setTimeout(go, 400); setTimeout(go, 1500);
-})();
-</script>
-<style id="v153fix">
-/* v153: تصليح تخطيط وضع التعديل (عمودين حقيقيين)، وقصّ اسم الشريط، وشريط الأغاني تحت */
-body.uiEd #uiSheet .bd{display:grid !important; grid-template-columns:1fr 560px !important;
-  gap:14px !important; align-items:start !important}
-body.uiEd #uiSheet .bd > .ctl2{grid-column:1 / -1 !important; grid-row:1 !important}
-body.uiEd #uiSheet .bd > #uiPrev{grid-column:1 !important; grid-row:2 !important}
-body.uiEd #uiSheet .bd > #uiTiles{grid-column:2 !important; grid-row:2 !important}
-header.hero{min-height:84px !important}
-header.hero .tagline.eyesPill, header.hero .tagline.eyesOnly{padding:2px 24px 6px !important}
-header.hero .tagline span{font-size:14px !important; line-height:1.1 !important}
-#musPanel{top:auto !important; bottom:10px !important; left:10px !important; right:auto !important;
-  transform:none !important; z-index:80 !important}
-</style>
-<script id="v153pwa">
+<script id="v163pwa">
 (function(){
   try{
     if(!('serviceWorker' in navigator)) return;
@@ -8211,73 +7903,104 @@ header.hero .tagline span{font-size:14px !important; line-height:1.1 !important}
   }catch(e){}
 })();
 </script>
-<style id="v154band">
-header.hero{min-height:104px !important; padding-top:14px !important; padding-bottom:14px !important}
-header.hero .tagline.eyesPill, header.hero .tagline.eyesOnly{top:52% !important; padding:4px 26px 8px !important}
-header.hero .tagline span{font-size:14px !important; line-height:1.15 !important; color:#eaf1ff !important}
-</style>
-<script id="v154js">
+<script id="v163who">
+/* اسم الطابعة اللي بتتعد — من القناة المحلية بس (127.0.0.1). الاسم عمره ما بيطلع على النت. */
 (function(){
-  function music(){
-    var m=document.getElementById('musPanel'); if(!m) return;
-    m.style.setProperty('top','auto','important');
-    m.style.setProperty('bottom','10px','important');
-    m.style.setProperty('left','10px','important');
-    m.style.setProperty('right','auto','important');
-    m.style.setProperty('transform','none','important');
-  }
-  function go(){ try{ music(); }catch(e){} }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
-  setTimeout(go, 600); setTimeout(go, 2000);
-})();
-</script>
-<style id="v155band">
-header.hero{min-height:118px !important; padding-top:18px !important; padding-bottom:16px !important}
-header.hero .tagline.eyesPill, header.hero .tagline.eyesOnly{
-  top:50% !important; padding:6px 26px 9px !important; border-radius:18px !important; min-height:74px !important;
-  justify-content:center !important; overflow:visible !important}
-header.hero .tagline span{display:block !important; font-size:14px !important; line-height:1.2 !important;
-  color:#eaf1ff !important; margin-top:2px !important}
-</style>
-<script id="v155js">
-(function(){
-  function fix(m){
-    m.style.setProperty('top','auto','important');
-    m.style.setProperty('bottom','10px','important');
-    m.style.setProperty('left','10px','important');
-    m.style.setProperty('right','auto','important');
-    m.style.setProperty('transform','none','important');
-  }
-  function start(){
-    var m=document.getElementById('musPanel'); if(!m) return;
-    fix(m);
+  function paint(){
+    var el=document.getElementById('prWho'); if(!el) return;
+    var done=false;
+    function set(t,cls){ if(done) return; done=true; el.textContent=t; el.className='prwho'+(cls?(' '+cls):''); }
+    var ac=null, to=null;
     try{
-      new MutationObserver(function(){ fix(m); }).observe(m, {attributes:true, attributeFilter:['style','class']});
-    }catch(e){}
-    setInterval(function(){ fix(m); }, 2500);
+      if(window.AbortController){ ac=new AbortController(); to=setTimeout(function(){ try{ac.abort();}catch(e){} }, 2500); }
+      fetch('http://127.0.0.1:47231/printer?ts='+Date.now(), {cache:'no-store', mode:'cors', signal: ac? ac.signal : undefined})
+        .then(function(r){ if(to) clearTimeout(to); return r.json(); })
+        .then(function(j){
+          var m=String((j&&j.mode)||'unknown'), n=String((j&&j.name)||'');
+          if(m==='allow' && n){ set('بيتعد من: '+n, ''); }
+          else if(m==='fallback'){ set('بيتعد من: كل الطابعات ما عدا الـ PDF', ''); }
+          else { set('بيتعد من: مش عارف — الجسر مش بيرد', 'off'); }
+        })
+        .catch(function(){ if(to) clearTimeout(to); set('بيتعد من: مش عارف — الجسر مش بيرد', 'off'); });
+    }catch(e){ set('بيتعد من: مش عارف — الجسر مش بيرد', 'off'); }
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
-  setTimeout(start, 800);
+  function go(){ setTimeout(paint, 1200); setInterval(paint, 60000); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
-<script id="v157pin">
-/* v157: مشغّل الأغاني كان شريط نافذة فوق في الهيدر — نقلناه لركن تحت على الشمال */
+<style id="v164fit">
+/* v165: نفس تركيبة الشاشة اللي هو عارفها، بس بتتظبط على أي عرض من 1024 لـ 1366 من غير قص ولا سكرول أفقي */
+html,body{max-width:100% !important}
+@media (max-width:1240px){
+  .lzrow{display:flex !important; flex-direction:row !important; gap:10px !important; align-items:stretch !important; width:100% !important; max-width:100% !important}
+  .lzrow > .card:not(#lzCard){flex:1 1 auto !important; min-width:0 !important; width:auto !important; max-width:100% !important}
+  #lzCard{flex:0 0 190px !important; width:190px !important; min-width:0 !important; max-width:190px !important}
+  #qsGrid, #qsGrid2{display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; min-width:0 !important}
+  #qsGrid > .qs-btn, #qsGrid2 > .exp-btn{min-width:0 !important; width:auto !important; max-width:100% !important}
+  header .hello{display:none !important}
+  html body #musPanel{position:fixed !important; width:300px !important; min-width:0 !important; max-width:300px !important;
+    height:56px !important; max-height:56px !important; overflow:hidden !important;
+    left:10px !important; right:auto !important; top:8px !important; bottom:auto !important; transform:none !important; z-index:60 !important}
+}
+</style>
+<script id="v167mus">
 (function(){
- function pin(){
-  var p=document.getElementById('musPanel'); if(!p) return;
-  if(p.parentElement!==document.body){ try{document.body.appendChild(p);}catch(e){} }
-  var st=p.style;
-  st.setProperty('position','fixed','important');
-  st.setProperty('left','10px','important');
-  st.setProperty('right','auto','important');
-  st.setProperty('bottom','10px','important');
-  st.setProperty('top','auto','important');
-  st.setProperty('display','flex','important');
-  st.setProperty('z-index','900','important');
- }
- function boot(){ setTimeout(pin,0); setTimeout(pin,700); setTimeout(pin,2000); setTimeout(pin,4000); }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
- try{ new MutationObserver(function(){ var p=document.getElementById('musPanel'); if(p&&p.parentElement!==document.body) pin(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  function pin(){
+    try{
+      var p=document.getElementById('musPanel'); if(!p) return;
+      var narrow = innerWidth<=1240;
+      if(!narrow){ return; }
+      var st=p.style;
+      st.setProperty('position','fixed','important');
+      st.setProperty('width','300px','important');
+      st.setProperty('max-width','300px','important');
+      st.setProperty('height','56px','important');
+      st.setProperty('max-height','56px','important');
+      st.setProperty('overflow','hidden','important');
+      st.setProperty('left','10px','important');
+      st.setProperty('right','auto','important');
+      st.setProperty('top','auto','important');
+      st.setProperty('bottom','10px','important');
+      st.setProperty('transform','none','important');
+    }catch(e){}
+  }
+  function go(){ pin(); setTimeout(pin,700); setTimeout(pin,2000); setInterval(pin,2500); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<script id="v172js">
+(function(){
+  var IDS=['railStock','railDeliv','railDebts','railLog'], on=null;
+  function layout(){
+    var wide = (window.innerWidth>=1200);
+    if(wide===on) return;
+    var rail=document.getElementById('rail'), jump=document.getElementById('jumpNav');
+    if(!rail||!jump) return;
+    on=wide;
+    IDS.forEach(function(id){
+      var b=document.getElementById(id); if(!b) return;
+      if(wide){ if(!b.classList.contains('rail-b')) b.classList.add('rail-b'); b.classList.add('rnav'); rail.appendChild(b); }
+      else { b.classList.remove('rnav','rail-b'); jump.appendChild(b); }
+    });
+  }
+  try{ layout(); }catch(e){}
+  setTimeout(function(){ try{ layout(); }catch(e){} }, 80);
+  setTimeout(function(){ try{ layout(); }catch(e){} }, 900);
+  window.addEventListener('resize', function(){ try{ layout(); }catch(e){} });
+  /* v172: the one-time "روح جهز الشغل" banner lives inside the log column, never over the grid */
+  try{
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        [].forEach.call(m.addedNodes||[], function(n){
+          if(n && n.nodeType===1 && n.id==='prepBan' && !n.classList.contains('pb-in')){
+            var c=document.querySelector('main')||document.getElementById('lzCard');
+            if(c){ n.classList.add('pb-in'); c.insertBefore(n, c.firstChild); }
+          }
+        });
+      });
+    }).observe(document.body,{childList:true});
+  }catch(e){}
 })();
 </script>
 </body>
