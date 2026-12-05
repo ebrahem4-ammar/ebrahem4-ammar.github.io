@@ -1,7 +1,7 @@
 /* استديو عمار - service worker
    app.html و version.json من الشبكة الأول (عشان التحديث يوصل)، ولو مفيش نت يرجع من الكاش.
    الأيقونة والمانيفست من الكاش. */
-var CACHE = 'ammar-studio-v181b';
+var CACHE = 'ammar-studio-v181c';
 var PRECACHE = ['/app.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', function (e) {
