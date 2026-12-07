@@ -2825,7 +2825,7 @@ header.hero .bt .sub{font-size:15px !important; font-weight:800 !important; colo
     function finish(){ try{ clearTimeout(to); }catch(e){} brBusy=false; }
     try{
       if(window.AbortController){ ac=new AbortController(); to=setTimeout(function(){ try{ ac.abort(); }catch(e){} }, 9000); }
-      fetch((typeof SYNC_URL==='string'&&typeof SYNC_TOPIC==='string'?SYNC_URL+SYNC_TOPIC:'https://ntfy.sh/ammar036ceca01b2ff50e870fe4c6b64dc804')+'/json?poll=1&since='+pollSince(), {cache:'no-store', mode:'cors', signal: ac? ac.signal : undefined})
+      fetch((typeof SYNC_URL==='string'&&typeof SYNC_TOPIC==='string'?SYNC_URL+SYNC_TOPIC:'https://ntfy.sh/off')+'/json?poll=1&since='+pollSince(), {cache:'no-store', mode:'cors', signal: ac? ac.signal : undefined})
         .then(function(r){ if(!r.ok) throw new Error('bad'); return r.text(); })
         .then(function(txt){
           finish();
@@ -4006,7 +4006,7 @@ header.hero .bt .sub{font-size:15px !important; font-weight:800 !important; colo
   $('txDate').value=todayStr();
   setType('in');
   /* ---------- متابعة من بره (مزامنة أرقام من غير أوصاف) ---------- */
-  var K_SYNC='mh_sync_v1', SYNC_TOPIC='ammar036ceca01b2ff50e870fe4c6b64dc804', SYNC_URL='https://ntfy.sh/';
+  var K_SYNC='mh_sync_v1', SYNC_TOPIC='off', SYNC_URL='https://ntfy.sh/';
   var syncCfg = load(K_SYNC, {on:true}); if(!syncCfg || typeof syncCfg!=='object') syncCfg={on:true};
   var syncTimer=null, syncLast=load('mh_sync_last',0), syncBusy=false, syncDirty=false;
   function buildSnap(){
