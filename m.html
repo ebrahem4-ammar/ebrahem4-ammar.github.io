@@ -1,0 +1,175 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<title>استديو عمار — الموبايل</title>
+<style>
+  :root{--bg:#0b1118;--bg2:#101923;--panel:#16202c;--panel2:#1b2634;--line:#24384d;--line2:#2f4a63;
+        --txt:#e8eef6;--mut:#8fa6bd;--accent:#2f9bff;--ok:#28c98a;--bad:#ff5d6c;--warn:#ffb02e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+  body{padding:12px 12px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin-inline:auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 14px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand b{font-size:17px}
+  .brand span{font-size:11px;color:var(--mut)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block;margin-inline-end:5px}
+  .dot.on{background:var(--ok)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .k{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:11px 12px;position:relative;overflow:hidden}
+  .k::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--tone,var(--accent))}
+  .k .lab{font-size:12px;color:var(--mut);font-weight:600}
+  .k .val{font-size:25px;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums}
+  .k .val small{font-size:11px;color:var(--mut);font-weight:600;margin-inline-start:4px}
+  .k.wide{grid-column:1 / -1}
+  .sec{margin-top:16px}
+  .sec h2{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:700}
+  .msg{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .msg .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--mut)}
+  .msg .txt{margin-top:5px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+  .msg.unread{border-color:var(--accent)}
+  .msg button{background:transparent;border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:4px 9px;font-size:11px}
+  .row{display:flex;gap:8px;margin-top:8px}
+  input[type=text],textarea{flex:1;background:var(--panel);border:1px solid var(--line2);color:var(--txt);border-radius:11px;padding:11px;font-size:15px;font-family:inherit}
+  button.primary{background:var(--accent);border:0;color:#04121f;font-weight:700;border-radius:11px;padding:11px 16px;font-size:14px}
+  .empty{color:var(--mut);font-size:13px;padding:10px 2px}
+  .codebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:40px}
+  .codebox h1{font-size:17px;margin:0 0 6px}
+  .codebox p{color:var(--mut);font-size:13px;margin:0 0 12px;line-height:1.5}
+  .codebox input{width:100%;text-align:center;direction:ltr;letter-spacing:1px}
+  .codebox button{width:100%;margin-top:10px}
+  .hint{color:var(--mut);font-size:11.5px;margin-top:8px;line-height:1.5}
+  .foot{margin-top:14px;text-align:center;color:var(--mut);font-size:11px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ===== صفحة الموبايل — عرض بس =====
+   مفيش كود التحكم جوه الصفحة: الكود بيتكتب مرة واحدة وبيتخزن في المتصفح.
+   الأرقام بتيجي من البرنامج على ntfy.sh، والرسايل رايحة جاية على نفس الخدمة. */
+const KEY = 'studioMobileCode';
+const MSG_KEY = 'studioMobileMsgs';
+const LAST_KEY = 'studioMobileLast';
+let code = localStorage.getItem(KEY) || '';
+let nums = null, lastAt = 0, msgs = [], timer = null, busy = false;
+
+const fmt = n => (Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US') : '—');
+const timeOf = ts => { try { return new Date(ts).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' }); } catch (_) { return ''; } };
+
+function loadMsgs() { try { msgs = JSON.parse(localStorage.getItem(MSG_KEY) || '[]'); } catch (_) { msgs = []; } }
+function saveMsgs() { try { localStorage.setItem(MSG_KEY, JSON.stringify(msgs.slice(-60))); } catch (_) { } }
+function loadLast() { try { const j = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); if (j) { nums = j.n; lastAt = j.at || 0; } } catch (_) { } }
+
+function render() {
+  const root = document.getElementById('app');
+  if (!code) {
+    root.innerHTML = '<div class="codebox"><h1>استديو عمار — الموبايل</h1>' +
+      '<p>اكتب الكود اللي في البرنامج (الإعدادات → الموبايل). بتكتبه مرة واحدة بس.</p>' +
+      '<input id="codeIn" type="text" inputmode="latin" autocapitalize="off" autocomplete="off" placeholder="ammar-xxxxxxxx">' +
+      '<button class="primary" id="codeGo">تمام</button>' +
+      '<div class="hint">بعد كده الصفحة بتفتح لوحدها. ضيفها للشاشة الرئيسية من قايمة المتصفح.</div></div>';
+    document.getElementById('codeGo').onclick = () => {
+      const v = document.getElementById('codeIn').value.trim();
+      if (!/^[A-Za-z0-9_-]{8,64}$/.test(v)) { alert('الكود مش صح'); return; }
+      code = v; localStorage.setItem(KEY, code); render(); tick();
+    };
+    return;
+  }
+  const n = nums || {};
+  const unread = msgs.filter(m => m.from === 'pc' && !m.read).length;
+  root.innerHTML =
+    '<header><div class="brand"><b>استديو عمار</b><span><span class="dot ' + (Date.now() - lastAt < 180000 ? 'on' : '') + '"></span>' +
+      (lastAt ? 'آخر تحديث ' + timeOf(lastAt) : 'مستني أول تحديث من البرنامج') + '</span></div>' +
+      '<button style="background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:10px;padding:6px 10px;font-size:11px" id="refBtn">تحديث</button></header>' +
+    '<div class="grid">' +
+      card('دخل النهارده', n.inc, 'ج.م', 'var(--ok)') +
+      card('مصروف النهارده', n.exp, 'ج.م', 'var(--bad)') +
+      card('صافي النهارده', n.net, 'ج.م', 'var(--accent)') +
+      card('صور النهارده', n.photos, 'صورة', 'var(--accent)') +
+      card('الطباعة النهارده', n.prints, 'ورقة', 'var(--mut)') +
+      card('فلوس ليا', n.owed, 'ج.م', 'var(--warn)') +
+      card('مكسب الشهر', n.month, 'ج.م', 'var(--accent)', true) +
+    '</div>' +
+    '<div class="sec"><h2>رسايل' + (unread ? ' · ' + unread + ' جديد' : '') + '</h2>' +
+      (msgs.length ? msgs.slice().reverse().map(m =>
+        '<div class="msg ' + (m.from === 'pc' && !m.read ? 'unread' : '') + '"><div class="top"><span>' +
+        (m.from === 'pc' ? 'من البرنامج' : 'منك') + ' · ' + timeOf(m.ts) + '</span>' +
+        (m.from === 'pc' && !m.read ? '<button data-read="' + m.id + '">مقروء</button>' : '') + '</div>' +
+        '<div class="txt">' + esc(m.text) + '</div></div>').join('') : '<div class="empty">مفيش رسايل لسه</div>') +
+      '<div class="row"><input id="msgIn" type="text" placeholder="اكتب رسالة للبرنامج"><button class="primary" id="msgGo">بعت</button></div>' +
+      '<div class="hint">الرسالة بتفضل هنا لحد ما تدوس «مقروء» على رسايل البرنامج. مفيش أسماء زباين ولا حركات فردية — أرقام مجمعة بس.</div>' +
+    '</div>' +
+    '<div class="foot">عرض بس — مفيش تحكم من الموبايل</div>';
+
+  document.getElementById('refBtn').onclick = () => tick();
+  document.getElementById('msgGo').onclick = sendMsg;
+  document.getElementById('msgIn').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+  root.querySelectorAll('[data-read]').forEach(b => b.onclick = () => {
+    const id = b.getAttribute('data-read');
+    msgs = msgs.map(m => m.id === id ? { ...m, read: true } : m);
+    saveMsgs(); render();
+  });
+}
+function card(label, val, unit, tone, wide) {
+  return '<div class="k' + (wide ? ' wide' : '') + '" style="--tone:' + tone + '"><div class="lab">' + label + '</div>' +
+    '<div class="val">' + (val == null ? '—' : fmt(val)) + (val == null ? '' : '<small>' + unit + '</small>') + '</div></div>';
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+async function tick() {
+  if (!code || busy) return;
+  busy = true;
+  try {
+    // موضوع الأرقام: البرنامج بينشر عليه. موضوع الرسايل: الرايح والجاي.
+    const topics = [code, code + '-m'];
+    for (const t of topics) {
+      const r = await fetch('https://ntfy.sh/' + encodeURIComponent(t) + '/json?poll=1&since=6h', { cache: 'no-store' });
+      if (!r.ok) continue;
+      const text = await r.text();
+      for (const line of text.split('\n')) {
+        if (!line.trim()) continue;
+        let ev; try { ev = JSON.parse(line); } catch (_) { continue; }
+        if (ev.event !== 'message' || !ev.message) continue;
+        let payload; try { payload = JSON.parse(ev.message); } catch (_) { continue; }
+        if (payload && payload.n) { nums = payload.n; lastAt = payload.at || ev.time * 1000; }
+        if (payload && payload.m) {
+          const m = payload.m;
+          if (!msgs.some(x => x.id === m.id)) msgs.push({ id: m.id, from: m.from === 'pc' ? 'pc' : 'phone', ts: m.ts || ev.time * 1000, text: String(m.text || ''), read: false });
+        }
+      }
+    }
+    localStorage.setItem(LAST_KEY, JSON.stringify({ n: nums, at: lastAt }));
+    saveMsgs();
+  } catch (_) { }
+  busy = false;
+  render();
+}
+
+async function sendMsg() {
+  const el = document.getElementById('msgIn');
+  const text = (el.value || '').trim();
+  if (!text) return;
+  el.value = '';
+  const m = { id: 'm' + Date.now(), from: 'phone', ts: Date.now(), text };
+  msgs.push({ ...m, read: true });
+  saveMsgs(); render();
+  try {
+    await fetch('https://ntfy.sh/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic: code + '-m', message: JSON.stringify({ m }) })
+    });
+  } catch (_) { alert('الرسالة ما اتبعتتش — اتأكد من النت'); }
+}
+
+loadMsgs(); loadLast(); render();
+if (code) tick();
+timer = setInterval(tick, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+</script>
+</body>
+</html>
