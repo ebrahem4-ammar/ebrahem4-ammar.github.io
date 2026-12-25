@@ -1,1 +1,10 @@
-{"version": "v182", "build": "v182", "mode": "dry", "url": "https://ebrahem4-ammar.github.io/app.html", "sha1": "4595040370e0fded506ce96672691ecd4f16285e", "size": 86195}
+{
+  "mode": "release",
+  "version": "53",
+  "url": "https://ebrahem4-ammar.github.io/StudioAmmar.zip",
+  "sha256": "e6efb7f88450c0fb076b6dbade3fd868edb1977593d78a9a192e67754885591f",
+  "size": 28646912,
+  "zipSha256": "20a96c8feca58fe21813b4aa9a845684dac33e08a6b2f905df980baff45df71a",
+  "zipSize": 12642509,
+  "notes": "نسخة 53 - تصليح صوت الزراير والبحث"
+}
