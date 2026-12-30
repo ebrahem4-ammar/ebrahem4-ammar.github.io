@@ -1,10 +1,8 @@
 {
  "mode": "release",
- "version": "82",
+ "version": "67",
  "url": "https://ebrahem4-ammar.github.io/StudioAmmar.zip",
  "sha256": "9f044c9540d74680b4815331764d1949407c31675fc1ecaee6f13c256f661ace",
  "size": 35987456,
- "zipSha256": "9f5f2c2d321f183ea270a320c333ce7b58ab6e3cedec0a975fb59dfc9ab0836a",
- "zipSize": 15833073,
- "notes": "v82: عدّاد الصور بقى يعرف نفس الصورة لو اتغيّر اسمها أو اتعمل عليها تعديل، عدّاد الطباعة بيلقط أي طابعة، تعديل جماعي لصور الفولدر"
+ "notes": "التحديث موقوف مؤقتًا لحد ما النسخة الجديدة تتنشر"
 }
