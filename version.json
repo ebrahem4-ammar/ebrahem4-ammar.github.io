@@ -1,10 +1,10 @@
 {
  "mode": "release",
- "version": "129",
+ "version": "130",
  "url": "https://ebrahem4-ammar.github.io/StudioAmmar.zip",
- "sha256": "20c5ce2f569461c944be6df63051aad253fab5ac0215dd00575f54cd95638595",
- "size": 36548096,
- "zipSha256": "3b301d401dd37532d16d719717993e003a215ac1fe43a71a09aa0f2538da2a36",
- "zipSize": 16042935,
- "notes": "v129"
+ "sha256": "85ebb90ecfd65cb91071767ddaa1c75a37418d0d2f341dc2caa50cc395ea5fc9",
+ "size": 36550656,
+ "zipSha256": "068f18642f49b97734208a64751398ff7d26426c49093650b1789a7a62d6d0a5",
+ "zipSize": 16044761,
+ "notes": "v130"
 }
